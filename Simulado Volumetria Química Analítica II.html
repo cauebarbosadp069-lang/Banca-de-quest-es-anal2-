@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado Volumetria Química Analítica II</title>
+<style>
+/* Material: apostila em papel (Palatino, fundo branco).
+   Paleta dos Blocos 2.0 (skill estudo-para-prova), um papel por cor:
+   preto = título principal; azul = disciplina e títulos de tipo; laranja = botões de banco; verde = linha de apoio, interface e certo;
+   azul-aço = resolução; vermelho-tijolo = errado.
+   Painel de nota: abaixo de 4 vermelho, 4 a 5,9 laranja, 6 a 7,9 verde, 8 a 10 roxo.
+   Quatro tamanhos de texto: 13, 16, 19, 28. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--main:#2F6B4F;--maindark:#143D2A;--mainbg:#E8F2EC;--steel:#5F7FA3;--steelbg:#F4F6F9;--orange:#B5600F;--orangebg:#FBF0E5;--ink:#1d1d1d;--mute:#5a5955;--rule:#d6d9de;--ok:#2F6B4F;--okbg:#E8F2EC;--bad:#712B13;--badbg:#F9E4DC;--red:#B3261E;--purple:#3C3489;--blue:#24497A;--s:13px;--m:16px;--l:19px;--xl:28px}
+html,body{background:#fff;color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:var(--m)/1.55 "Palatino Linotype","Book Antiqua",Palatino,serif;padding-bottom:130px;overflow-x:clip}
+html{scroll-padding-top:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+[hidden]{display:none!important}
+.mj .tex{visibility:hidden} /* evita mostrar o LaTeX cru enquanto o lote não é composto */
+.wrap{padding:0 10%}
+header{padding-top:20px;border-bottom:1px solid var(--main);padding-bottom:12px}
+.disc{color:var(--blue);font-weight:bold}
+h1{margin:0;font-size:var(--xl);line-height:1.2;color:var(--ink)}
+.sub{font-size:var(--s);font-weight:bold;color:var(--main);margin:2px 0 12px}
+/* topo: banco na primeira linha, à direita; embaixo "Filtros" preso à esquerda e as versões à direita.
+   Os botões encolhem com a tela até 11 px de fonte; abaixo de 660 px de largura passam a quebrar. */
+.ctrls{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.btn,.seg button{min-height:44px;padding:0 14px;border:1.4px solid var(--maindark);border-radius:8px;background:#fff;color:var(--main);font-weight:bold}
+.seg button[aria-pressed=true],.btn.go{background:var(--main);color:#fff}
+.ctrls button{white-space:nowrap;font-size:clamp(11px,1.6vw,16px);padding:0 clamp(5px,1.2vw,14px);min-height:clamp(34px,5vw,44px)}
+.ctrls .seg{flex-wrap:nowrap;justify-content:flex-end;gap:clamp(3px,.7vw,6px)}
+#tipos{grid-area:2/1;justify-self:start}
+#bancos{grid-area:1/1/2/3}
+#bancos button{border-color:var(--orange);color:var(--orange)}
+#bancos button[aria-pressed=true]{background:var(--orange);color:#fff}
+#grupos{grid-area:2/2}
+@media(max-width:660px){.ctrls .seg{flex-wrap:wrap}}
+#panel{margin-top:12px;border-top:1px dashed var(--rule);padding-top:8px}
+/* tipos em colunas, preenchidas de cima para baixo: no mínimo 2, no máximo 8 itens por coluna */
+.list{display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);column-gap:20px;margin-top:6px}
+@media(max-width:700px){.list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
+@media(max-width:480px){.list{display:block}}
+.row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--rule);font-size:var(--s);line-height:1.3}
+.row:hover{background:var(--mainbg)}
+.row label{display:flex;align-items:center;justify-content:center;width:32px;min-height:36px;align-self:stretch;flex:none;cursor:pointer}
+.row input{width:16px;height:16px;accent-color:var(--main)}
+.row a{flex:1;color:var(--ink);text-decoration:none;padding:8px 0;user-select:none;touch-action:manipulation}
+.row span{font-size:var(--s);color:var(--mute);white-space:nowrap}
+.hint{font-size:var(--s);color:var(--mute);margin:0}
+/* dicas ao usuário: com mouse, aparecem quando ele fica parado sobre a opção; em tela de toque o texto fica visível */
+.touch{display:none}
+@media(hover:none){.touch{display:revert}}
+#tip{position:fixed;max-width:min(300px,80vw);padding:6px 10px;border-radius:6px;background:var(--ink);color:#fff;font-size:var(--s);line-height:1.4;z-index:10;pointer-events:none}
+#result{--nota:var(--red);--notabg:#FBE9E9;margin-top:20px;border:1.4px solid var(--nota);border-radius:8px;overflow:hidden;background:var(--notabg)}
+#result[data-faixa=media]{--nota:var(--orange);--notabg:var(--orangebg)}
+#result[data-faixa=boa]{--nota:var(--ok);--notabg:var(--okbg)}
+#result[data-faixa=otima]{--nota:var(--purple);--notabg:#EEEDF8;border:3px solid var(--ink)}
+#result h2{margin:0;background:var(--nota);color:#fff;font-size:var(--l);padding:6px 16px}
+#result .in{padding:10px 16px}
+#result .btn{border-color:var(--nota);color:var(--nota)}
+#result .btn.go{background:var(--nota);color:#fff}
+.weak{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--rule)}
+.tipo{padding-top:26px}
+.tipo h2{font-size:var(--l);color:var(--blue);margin:0;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.q{padding:14px 0 18px;border-bottom:1px solid var(--rule);content-visibility:auto;contain-intrinsic-size:auto 220px} /* fora da tela não calcula layout */
+.q .n{font-size:var(--l);margin-right:6px}
+.st{overflow-wrap:break-word;overflow-x:auto;overflow-y:hidden}
+/* fórmula larga rola dentro da própria caixa, sem alargar a página no celular */
+.op{max-width:100%}
+.op>span:not(.mark){overflow-x:auto;overflow-y:hidden}
+.st>svg{max-width:100%;height:auto}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.6em 0!important}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ops.col{flex-direction:column;align-items:flex-start}
+.op{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 10px;border:1.4px solid var(--rule);border-radius:9px;background:#fff;text-align:left}
+.op:hover:not(:disabled){border-color:var(--maindark)}
+.op:disabled{cursor:default;color:var(--ink)}
+.op i{font-style:normal;font-weight:bold}
+.op.sel{background:var(--mainbg);border-color:var(--maindark);box-shadow:inset 0 0 0 1px var(--maindark)}
+.op.key{background:var(--okbg);border-color:var(--maindark);box-shadow:inset 0 0 0 1px var(--maindark)}
+.op.wrong{background:var(--badbg);border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.mark{font-size:var(--s);font-weight:bold}
+.val{margin-top:10px;border-left:3px solid var(--steel);background:var(--steelbg);padding:6px 12px}
+.reveal{background:none;border:0;color:var(--main);text-decoration:underline;min-height:44px;padding:0;font-size:var(--s)}
+.float{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:80%;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5;pointer-events:none}
+.float>*{pointer-events:auto}
+.prog{width:100%;height:14px;border-radius:7px;background:#fff;border:1px solid var(--rule);box-shadow:0 3px 12px rgba(0,0,0,.18);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red);border-radius:7px;transition:width .3s ease,background-color .3s ease}
+.prog[data-faixa=media] i{background:var(--orange)}
+.prog[data-faixa=boa] i{background:var(--ok)}
+.prog[data-faixa=otima] i{background:var(--purple)}
+.float .btn{box-shadow:0 3px 12px rgba(0,0,0,.18);border-radius:999px}
+#grade{min-height:36px;padding:0 28px;background:var(--purple);border-color:var(--purple);color:#fff;font-size:var(--m)}
+.btn:disabled{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px}
+/* cópia menor no topo, para limpar e desfazer sem rolar até o fim */
+.tools.mini{justify-content:flex-end;gap:6px;padding-top:10px}
+.mini .btn{min-height:28px;padding:0 9px;border-radius:6px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+/* aba Resoluções: componentes e cores dos blocos 2.0 (skill estudo-para-prova) */
+.rbox{border:1.4px solid var(--steel);border-radius:8px;overflow:hidden;margin:14px 0 8px;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.rbox>.hd{background:var(--steel);color:#fff;font-weight:bold;font-size:var(--s);padding:5px 16px}
+.rbox>.bd{padding:6px 16px 14px}
+.rbox .enun{border-left:3px solid var(--steel);background:var(--steelbg);padding:6px 12px;margin:6px 0 12px;overflow-x:auto;overflow-y:hidden}
+.rbox .enun p{margin:4px 0}
+.rbox .lbl,.plbl{font-size:var(--s);font-weight:bold;letter-spacing:.4px;color:var(--steel);margin:6px 0}
+.alts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px;align-items:center}
+.alts.col{flex-direction:column;align-items:flex-start}
+.dk{background-color:#161616;background-image:radial-gradient(circle,rgba(255,255,255,.15) 1px,transparent 1.4px);background-size:16px 16px;color:#ececec;border-radius:10px;padding:14px 16px;text-align:center;font-family:"Segoe UI",system-ui,sans-serif}
+.dk .plbl{color:#b4b2a9;margin:2px 0 8px}
+.node{border:1px solid;border-radius:7px;padding:8px 12px;line-height:1.35;overflow-x:auto;overflow-y:hidden}
+.node .t{font-weight:600}
+.node .s{font-size:var(--s);margin-top:2px}
+.nrow{display:flex;gap:10px}.nrow>.node{flex:1}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;align-items:stretch}
+.solo{display:none}
+.ar{height:20px;position:relative}
+.ar::before{content:"";position:absolute;left:50%;top:2px;bottom:3px;border-left:1.6px solid #8a8a86}
+.ar::after{content:"";position:absolute;left:calc(50% - 4px);bottom:3px;width:7px;height:7px;border-right:1.6px solid #8a8a86;border-bottom:1.6px solid #8a8a86;transform:rotate(45deg)}
+.nn{background:#1b1b1a;border-color:#3a3a38;color:#fff}.nn .s{color:#b4b2a9}
+.no{background:#633806;border-color:#BA7517;color:#FAC775}.no .s{color:#EF9F27}
+.nbl{background:#3C3489;border-color:#7F77DD;color:#fff}.nbl .s{color:#E6E4FA}
+.ng{background:#085041;border-color:#1D9E75;color:#9FE1CB}.ng .s{color:#5DCAA5}
+.nr{background:#712B13;border-color:#D85A30;color:#F5C4B3}.nr .s{color:#F0997B}
+.dk.key{margin-top:20px;padding:10px}.dk.key .node{padding:4px 6px;font-size:var(--s)}
+@media(max-width:700px){.nrow{flex-wrap:wrap}.nrow>.node{flex:1 1 130px}.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g4.down{display:none}.solo{display:block}.rbox>.bd{padding:6px 10px 10px}.dk{padding:10px 8px}.dk .node{padding:8px 5px;font-size:13px}}
+.resp{display:block;width:100%;margin-top:10px;padding:8px 12px;font:inherit;color:var(--ink);background:#fff;border:1.4px solid var(--rule);border-radius:9px;resize:vertical}
+.resp:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.sol .val p{margin:4px 0}
+.sol .plbl{margin:10px 0 0}
+#errors{background:var(--badbg);border:2px solid var(--bad);padding:10px 14px;margin-top:12px;font-size:var(--s)}
+.end{font-size:var(--s);color:var(--mute);padding-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="top">
+    <div class="disc" id="disc"></div>
+    <h1 id="titulo"></h1>
+    <div class="sub" id="sub"></div>
+    <div class="ctrls">
+      <div class="seg" id="bancos" role="group" aria-label="Banco de questões"></div>
+      <div class="seg" id="grupos" role="group" aria-label="Versão ou prova"></div>
+      <button class="btn" id="tipos" aria-expanded="false" aria-controls="panel" data-dica="Um clique marca o tipo para estudar só os marcados. Dois cliques no nome levam até ele."></button>
+    </div>
+    <p class="hint touch" id="bdica"></p>
+    <div id="panel" hidden></div>
+    <div class="tools mini" id="topo"><button class="btn" data-act="back" hidden>Voltar a responder</button><button class="btn" data-act="reset" data-dica="Suas marcações ficam salvas neste navegador.">Limpar respostas</button><button class="btn" data-act="undo" disabled>Desfazer</button></div>
+  </header>
+  <div id="errors" role="alert" hidden></div>
+  <section id="result" hidden aria-live="polite"></section>
+  <main id="main"></main>
+  <div class="tools"><button class="btn" id="back" hidden>Voltar a responder</button><button class="btn" id="reset" data-dica="Suas marcações ficam salvas neste navegador.">Limpar respostas</button><button class="btn" id="undo" disabled>Desfazer</button></div>
+  <p class="end touch">Suas marcações ficam salvas neste navegador.</p>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div class="float">
+  <div class="prog" id="prog" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0"><i></i></div>
+  <button class="btn" id="grade" hidden>Corrigir</button>
+</div>
+
+<script>
+/* ===================== DADOS: edite somente este bloco ===================== */
+const PROVA={
+ "id": "anal2-volumetria-2026-2-v2",
+ "disciplina": "Química Analítica Farmacêutica II (IQA 233)",
+ "titulo": "Simulado de Volumetria",
+ "subtitulo": "Neutralização, precipitação, complexação e oxirredução",
+ "naoSei": true,
+ "tipos": [
+  "Curva de precipitação: pAg nas três regiões",
+  "Volhard (retorno) e misturas de ânions",
+  "Potencial redox: curvas Fe/Ce e Sn/Ce",
+  "Redox que depende de H⁺ (permanganato)",
+  "Viabilidade redox: E° de célula e Keq",
+  "Curva com EDTA e constante condicional",
+  "Misturas alcalinas: acoplado e desacoplado",
+  "Ácidos polipróticos: saltos, pH e volume",
+  "Oxidimetria: cálculos de teor e concentração",
+  "EDTA: dureza, retorno e deslocamento",
+  "Mohr, Fajans e Volhard: conceitos",
+  "Curva redox e detecção do ponto final",
+  "Métodos oxidimétricos: conceitos"
+ ],
+ "bancos": [
+  {
+   "id": "sim",
+   "nome": "Simulado",
+   "dica": "Três versões com questões objetivas e discursivas misturadas. O padrão é estimado pelos slides e aulas, pois não há provas antigas.",
+   "grupos": [
+    [
+     "a",
+     "Prova A"
+    ],
+    [
+     "b",
+     "Prova B"
+    ],
+    [
+     "c",
+     "Prova C"
+    ]
+   ]
+  },
+  {
+   "id": "sli",
+   "nome": "Dos slides",
+   "dica": "Exercícios e exemplos dos slides, objetivos e discursivos misturados. As alternativas foram criadas para o simulado.",
+   "grupos": [
+    [
+     "pre",
+     "Precipitação"
+    ],
+    [
+     "red",
+     "Redox"
+    ],
+    [
+     "com",
+     "EDTA"
+    ]
+   ]
+  }
+ ],
+ "resolucoes": [
+  {
+   "t": 0,
+   "k": "B",
+   "como": "Haleto titulado com AgNO₃ e pedido de pAg ou pX num volume dado.",
+   "estr": "Achar o volume do PE, descobrir a região e só então usar a concentração certa.",
+   "enun": "30,00 mL de NaCl 0,0400 mol/L são titulados com AgNO₃ 0,0666667 mol/L (2/30 mol/L). Qual é o pAg após 15,00 mL? $K_{ps}=1{,}8\\times10^{-10}$.",
+   "ops": [
+    "2,35",
+    "7,39",
+    "7,57",
+    "1,65"
+   ],
+   "pergs": [
+    [
+     "o que a questão quer?",
+     "O pAg num ponto da curva."
+    ],
+    [
+     "em que região estou?",
+     "$V_{PE}=1{,}200/0{,}06667=18{,}0$ mL. Em 15,00 mL estou antes."
+    ],
+    [
+     "quem manda?",
+     "O $\\mathrm{Cl^-}$ que sobrou; a prata vem do $K_{ps}$."
+    ],
+    [
+     "caí na armadilha?",
+     "O volume total é 45,00 mL, e o log do cloreto dá pCl, não pAg."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · MOLS",
+     [
+      [
+       "no",
+       "$n_{Cl}=1{,}200$ mmol",
+       ""
+      ],
+      [
+       "no",
+       "$n_{Ag}=1{,}000$ mmol",
+       ""
+      ]
+     ]
+    ],
+    [
+     "PASSO 2 · SOBRA",
+     [
+      "nbl",
+      "$[\\mathrm{Cl^-}]=0{,}200/45{,}00=4{,}44\\times10^{-3}$",
+      "pCl = 2,35"
+     ]
+    ],
+    [
+     "PASSO 3 · pAg",
+     [
+      "ng",
+      "$9{,}74-2{,}35=7{,}39$",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "parou no pCl",
+    "pKps menos pCl, com volume total",
+    "usou só os 30,00 mL da amostra",
+    "tratou o $\\mathrm{Ag^+}$ adicionado como excesso: $-\\log(1{,}000/45)$"
+   ]
+  },
+  {
+   "t": 1,
+   "k": "A",
+   "como": "Excesso conhecido de Ag⁺ e volta com KSCN, ou duas alíquotas antes e depois de uma redução.",
+   "estr": "Subtrair em mmol: o que foi adicionado menos o que sobrou.",
+   "enun": "A 20,00 mL de solução de KCl adicionam-se 25,00 mL de AgNO₃ 0,0800 mol/L. Filtra-se o AgCl e o filtrado consome 10,00 mL de KSCN 0,0800 mol/L. Qual é a concentração do KCl?",
+   "ops": [
+    "0,0600 mol/L",
+    "0,1000 mol/L",
+    "0,0400 mol/L",
+    "0,1400 mol/L"
+   ],
+   "pergs": [
+    [
+     "o que o SCN⁻ mede?",
+     "A prata que sobrou."
+    ],
+    [
+     "o que reagiu com o cloreto?",
+     "Prata adicionada menos prata que sobrou."
+    ],
+    [
+     "caí na armadilha?",
+     "Dividir pelo volume da amostra, não pelo volume total do frasco."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · ADICIONADO",
+     [
+      "nbl",
+      "$25{,}00\\times0{,}0800=2{,}000$ mmol",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · SOBRA",
+     [
+      "nbl",
+      "$10{,}00\\times0{,}0800=0{,}800$ mmol",
+      ""
+     ]
+    ],
+    [
+     "PASSO 3 · AMOSTRA",
+     [
+      "ng",
+      "$1{,}200/20{,}00=0{,}0600$ mol/L",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "diferença dividida pela amostra",
+    "não descontou o retorno",
+    "usou só a prata que sobrou",
+    "somou em vez de subtrair"
+   ]
+  },
+  {
+   "t": 2,
+   "k": "A",
+   "como": "Titulação de Fe²⁺ ou Sn²⁺ com Ce⁴⁺ e pedido de potencial num volume.",
+   "estr": "Região primeiro; depois a Nernst do par que está em excesso, ou a média ponderada no PE.",
+   "enun": "20,00 mL de Fe²⁺ 0,1000 mol/L são titulados com Ce⁴⁺ 0,1000 mol/L. Qual é $E$ após 15,00 mL? $E^\\circ$: Fe 0,77 V; Ce 1,72 V.",
+   "ops": [
+    "0,80 V",
+    "0,74 V",
+    "1,69 V",
+    "1,25 V"
+   ],
+   "pergs": [
+    [
+     "em que região estou?",
+     "$V_{PE}=20{,}00$ mL; estou antes."
+    ],
+    [
+     "que par uso?",
+     "O do ferro: há Fe²⁺ e Fe³⁺ em quantidade."
+    ],
+    [
+     "caí na armadilha?",
+     "Na Nernst de redução, o reduzido vai em cima."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · MOLS",
+     [
+      [
+       "no",
+       "$\\mathrm{Fe^{3+}}=1{,}500$ mmol",
+       ""
+      ],
+      [
+       "no",
+       "$\\mathrm{Fe^{2+}}=0{,}500$ mmol",
+       ""
+      ]
+     ]
+    ],
+    [
+     "PASSO 2 · NERNST",
+     [
+      "nbl",
+      "$E=0{,}77-0{,}0592\\log\\dfrac{0{,}500}{1{,}500}$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 3 · VALOR",
+     [
+      "ng",
+      "$E=0{,}80$ V",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "par do analito, razão correta",
+    "inverteu a razão",
+    "usou o par do cério antes do PE",
+    "usou a fórmula do PE"
+   ]
+  },
+  {
+   "t": 3,
+   "k": "B",
+   "como": "Aparecem MnO₄⁻, H⁺ ou pH junto do potencial.",
+   "estr": "No PE, somar as Nernst com pesos 1 e 5 e guardar o termo do H⁺ elevado a 8.",
+   "enun": "Qual é o potencial no PE da titulação de Fe²⁺ com MnO₄⁻ em pH 2,00? $E^\\circ$: Fe 0,77 V; Mn 1,51 V.",
+   "ops": [
+    "1,39 V",
+    "1,23 V",
+    "1,55 V",
+    "1,37 V"
+   ],
+   "pergs": [
+    [
+     "quantos elétrons?",
+     "1 do ferro e 5 do permanganato: soma 6."
+    ],
+    [
+     "o que o pH faz?",
+     "Abaixa o potencial no PE."
+    ],
+    [
+     "caí na armadilha?",
+     "O fator é $0{,}0592\\cdot8\\cdot$pH dividido por 6."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · MÉDIA PONDERADA",
+     [
+      "nbl",
+      "$0{,}77+5(1{,}51)=8{,}32$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · TERMO DO pH",
+     [
+      "nbl",
+      "$0{,}0592\\cdot8\\cdot2=0{,}947$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 3 · DIVIDIR POR 6",
+     [
+      "ng",
+      "$E=(8{,}32-0{,}947)/6=1{,}23$ V",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "ignorou o pH",
+    "pesos e pH corretos",
+    "somou o termo do pH em vez de subtrair",
+    "não elevou $\\mathrm{H^+}$ a 8: tirou só $0{,}0592\\cdot2/6$"
+   ]
+  },
+  {
+   "t": 4,
+   "k": "C",
+   "como": "Pedem se a reação serve para titulação, $E^\\circ_{cel}$ ou $K_{eq}$.",
+   "estr": "Maior E° se reduz; subtrair; usar o número total de elétrons.",
+   "enun": "Para $2\\,\\mathrm{Fe^{3+}}+2\\,\\mathrm{I^-}\\rightarrow2\\,\\mathrm{Fe^{2+}}+\\mathrm{I_2}$, quanto vale $\\log K_{eq}$? $E^\\circ$: Fe 0,77 V; I₂ 0,54 V.",
+   "ops": [
+    "3,9",
+    "44,3",
+    "7,8",
+    "15,5"
+   ],
+   "pergs": [
+    [
+     "quem se reduz?",
+     "O Fe³⁺, de maior E°."
+    ],
+    [
+     "quantos elétrons no total?",
+     "2."
+    ],
+    [
+     "caí na armadilha?",
+     "$E^\\circ$ não se multiplica pelo coeficiente; quem leva o 2 é o $n$."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · CÉLULA",
+     [
+      "nbl",
+      "$E^\\circ_{cel}=0{,}77-0{,}54=0{,}23$ V",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · CONSTANTE",
+     [
+      "nbl",
+      "$\\log K=\\dfrac{2(0{,}23)}{0{,}0592}$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 3 · VALOR",
+     [
+      "ng",
+      "$\\log K=7{,}8$",
+      "atende, no limite"
+     ]
+    ]
+   ],
+   "alts": [
+    "usou n = 1",
+    "somou os potenciais",
+    "subtração e n = 2",
+    "usou n = 4"
+   ]
+  },
+  {
+   "t": 5,
+   "k": "D",
+   "como": "EDTA, pH tamponado, α₄ e pedido de pM.",
+   "estr": "Calcular $K'_f$, achar a região e usar a espécie em excesso.",
+   "enun": "40,00 mL de Ca²⁺ 0,0100 mol/L são titulados com EDTA 0,0100 mol/L, $K'_f=1{,}8\\times10^{10}$. Qual é o pCa após 50,00 mL?",
+   "ops": [
+    "10,26",
+    "2,95",
+    "6,28",
+    "9,65"
+   ],
+   "pergs": [
+    [
+     "em que região estou?",
+     "$V_{PE}=40{,}00$ mL: depois."
+    ],
+    [
+     "o que tenho em excesso?",
+     "0,100 mmol de EDTA e 0,400 mmol de complexo."
+    ],
+    [
+     "caí na armadilha?",
+     "$[\\mathrm{Ca^{2+}}]$ vem do $K'_f$, não do excesso."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · MOLS",
+     [
+      [
+       "no",
+       "CaY = 0,400 mmol",
+       ""
+      ],
+      [
+       "no",
+       "EDTA livre = 0,100 mmol",
+       ""
+      ]
+     ]
+    ],
+    [
+     "PASSO 2 · EQUILÍBRIO",
+     [
+      "nbl",
+      "$[\\mathrm{Ca^{2+}}]=\\dfrac{0{,}400/0{,}100}{1{,}8\\times10^{10}}=2{,}2\\times10^{-10}$",
+      "o volume cancela"
+     ]
+    ],
+    [
+     "PASSO 3 · pCa",
+     [
+      "ng",
+      "pCa = 9,65",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "usou apenas $\\log K'_f$, esquecendo a razão",
+    "tomou o EDTA em excesso como se fosse cálcio livre",
+    "usou o valor típico do PE",
+    "razão CaY/EDTA dividida por $K'_f$"
+   ]
+  },
+  {
+   "t": 6,
+   "k": "C",
+   "como": "Volumes de HCl com fenolftaleína e alaranjado de metila.",
+   "estr": "Ver se o método é acoplado ou desacoplado, comparar os volumes e contar em mmol.",
+   "enun": "Acoplado, alíquota de 20,00 mL, HCl 0,1000 mol/L: $V_{ph}=9{,}00$ mL e $V_{am}=15{,}00$ mL (adicionais). Qual é a composição?",
+   "ops": [
+    "Na₂CO₃ 0,0450 e NaHCO₃ 0,0750 mol/L",
+    "NaOH 0,0300 e Na₂CO₃ 0,0450 mol/L",
+    "Na₂CO₃ 0,0450 e NaHCO₃ 0,0300 mol/L",
+    "Na₂CO₃ 0,0225 e NaHCO₃ 0,0300 mol/L"
+   ],
+   "pergs": [
+    [
+     "qual é o método?",
+     "Acoplado: o segundo volume é só o da segunda etapa."
+    ],
+    [
+     "qual volume é maior?",
+     "$V_{am}>V_{ph}$: carbonato e bicarbonato."
+    ],
+    [
+     "caí na armadilha?",
+     "O bicarbonato original é a diferença, pois a segunda etapa inclui o formado na primeira."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · CARBONATO",
+     [
+      "nbl",
+      "$0{,}900$ mmol $/20{,}00=0{,}0450$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · BICARBONATO",
+     [
+      "nbl",
+      "$(1{,}500-0{,}900)/20{,}00=0{,}0300$",
+      ""
+     ]
+    ],
+    [
+     "RESULTADO",
+     [
+      "ng",
+      "Na₂CO₃ + NaHCO₃",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "não descontou o $\\mathrm{HCO_3^-}$ formado",
+    "inverteu o critério e achou NaOH",
+    "regra do acoplado",
+    "dividiu o carbonato por 2, como se fossem duas etapas"
+   ]
+  },
+  {
+   "t": 7,
+   "k": "A",
+   "como": "Ácido com vários $K_a$ e perguntas sobre saltos, pH ou indicador.",
+   "estr": "Testar $K_a>10^{-8}$, depois a razão entre constantes, depois o pH do anfólito.",
+   "enun": "H₂SO₃ tem p$K_{a1}=1{,}86$ e p$K_{a2}=7{,}20$. Qual é o pH no 1º PE?",
+   "ops": [
+    "4,53",
+    "7,20",
+    "1,86",
+    "9,06"
+   ],
+   "pergs": [
+    [
+     "os saltos são distintos?",
+     "$\\Delta$p$K_a=5{,}34\\ge4$: sim."
+    ],
+    [
+     "que espécie há no 1º PE?",
+     "HSO₃⁻, um anfólito."
+    ],
+    [
+     "caí na armadilha?",
+     "É a média, não a soma."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · CRITÉRIOS",
+     [
+      "nbl",
+      "os dois prótons são tituláveis",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · ANFÓLITO",
+     [
+      "ng",
+      "pH $=(1{,}86+7{,}20)/2=4{,}53$",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "média dos pKa vizinhos",
+    "tomou o pKa2",
+    "tomou o pKa1",
+    "somou sem dividir"
+   ]
+  },
+  {
+   "t": 8,
+   "k": "D",
+   "como": "Massa ou volume de um padrão ou titulante oxidante.",
+   "estr": "Escrever a relação em mols antes de trocar números.",
+   "enun": "O I₂ liberado por 20,00 mL de KIO₃ 0,0100 mol/L, com excesso de KI, consome 25,00 mL de Na₂S₂O₃. Qual é a concentração do tiossulfato?",
+   "ops": [
+    "0,0080 mol/L",
+    "0,0240 mol/L",
+    "0,0160 mol/L",
+    "0,0480 mol/L"
+   ],
+   "pergs": [
+    [
+     "que cadeia liga analito e titulante?",
+     "1 IO₃⁻ gera 3 I₂, que gastam 6 S₂O₃²⁻."
+    ],
+    [
+     "quanto iodato há?",
+     "0,200 mmol."
+    ],
+    [
+     "caí na armadilha?",
+     "São dois passos de estequiometria, e o fator final é 6."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · IODATO",
+     [
+      "no",
+      "0,200 mmol",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · TIOSSULFATO",
+     [
+      "nbl",
+      "$6\\times0{,}200=1{,}200$ mmol",
+      ""
+     ]
+    ],
+    [
+     "PASSO 3 · CONCENTRAÇÃO",
+     [
+      "ng",
+      "$1{,}200/25{,}00=0{,}0480$ mol/L",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "relação 1:1",
+    "parou nos 3 I₂",
+    "usou fator 2, esquecendo o 3",
+    "fator 6"
+   ]
+  },
+  {
+   "t": 9,
+   "k": "B",
+   "como": "EDTA em excesso seguido de Zn²⁺, ou dureza e deslocamento.",
+   "estr": "EDTA forma complexo 1:1: trabalhar em mmol de metal.",
+   "enun": "0,5000 g de amostra com níquel recebem 20,00 mL de EDTA 0,1000 mol/L. O excesso consome 16,00 mL de Zn²⁺ 0,0500 mol/L. Qual é a porcentagem de Ni (58,69 g/mol)?",
+   "ops": [
+    "23,48%",
+    "14,09%",
+    "9,39%",
+    "32,86%"
+   ],
+   "pergs": [
+    [
+     "por que retorno?",
+     "O Ni²⁺ reage devagar."
+    ],
+    [
+     "quanto EDTA reagiu com o níquel?",
+     "O total menos o gasto com zinco."
+    ],
+    [
+     "caí na armadilha?",
+     "A concentração do Zn²⁺ é diferente da do EDTA: subtrair mmol, não volumes."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · MOLS",
+     [
+      [
+       "no",
+       "EDTA = 2,000 mmol",
+       ""
+      ],
+      [
+       "no",
+       "$\\mathrm{Zn^{2+}}$ = 0,800 mmol",
+       ""
+      ]
+     ]
+    ],
+    [
+     "PASSO 2 · NÍQUEL",
+     [
+      "nbl",
+      "$1{,}200\\times58{,}69=70{,}43$ mg",
+      ""
+     ]
+    ],
+    [
+     "PASSO 3 · TEOR",
+     [
+      "ng",
+      "14,09%",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "não descontou o zinco",
+    "diferença em mmol",
+    "usou só o zinco",
+    "somou os dois"
+   ]
+  },
+  {
+   "t": 10,
+   "k": "B",
+   "como": "Nome do método, indicador, pH ou sentido do erro.",
+   "estr": "Perguntar quem precipita ou reage primeiro e o que isso faz com o volume gasto.",
+   "enun": "Na titulação de iodeto por Volhard, o Fe³⁺ foi adicionado <b>antes</b> do AgNO₃. Qual é o efeito?",
+   "ops": [
+    "oxida I⁻ a I₂ e o iodeto calculado sai maior",
+    "oxida I⁻ a I₂ e o iodeto calculado sai menor",
+    "não há efeito, pois o Fe³⁺ é só indicador",
+    "precipita o iodeto como FeI₃ e o ponto final se adianta"
+   ],
+   "pergs": [
+    [
+     "o Fe³⁺ reage com I⁻?",
+     "Sim: $E^\\circ_{cel}=0{,}23$ V."
+    ],
+    [
+     "o que se perde?",
+     "Iodeto que não vira AgI."
+    ],
+    [
+     "caí na armadilha?",
+     "Menos I⁻ precipitado deixa mais Ag⁺ livre: gasta-se mais SCN⁻ e a subtração diminui."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · REAÇÃO PARASITA",
+     [
+      "nr",
+      "$2\\,\\mathrm{Fe^{3+}}+2\\,\\mathrm{I^-}\\rightarrow2\\,\\mathrm{Fe^{2+}}+\\mathrm{I_2}$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · CONSEQUÊNCIA",
+     [
+      "ng",
+      "erro negativo",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "acertou a reação, errou o sentido da subtração",
+    "menos AgI, mais SCN⁻",
+    "ignorou que o Fe³⁺ é oxidante",
+    "não sai da química do método: descarte"
+   ]
+  },
+  {
+   "t": 11,
+   "k": "D",
+   "como": "Indicador redox, faixa de transição ou forma da curva.",
+   "estr": "Calcular a faixa $E^\\circ\\pm0{,}0592/n$ e ver se cabe no salto.",
+   "enun": "A ferroína tem $E^\\circ=1{,}06$ V e $n=1$. Qual é a sua faixa de transição?",
+   "ops": [
+    "1,03 a 1,09 V",
+    "0,06 a 2,06 V",
+    "1,05 a 1,07 V",
+    "1,00 a 1,12 V"
+   ],
+   "pergs": [
+    [
+     "de onde vem a faixa?",
+     "Das razões 10 e 0,1 entre as formas coloridas."
+    ],
+    [
+     "quanto vale n?",
+     "1."
+    ],
+    [
+     "caí na armadilha?",
+     "Não é E° mais ou menos 1, como no pH de um indicador ácido-base."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · LARGURA",
+     [
+      "nbl",
+      "$0{,}0592/1=0{,}059$ V",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · FAIXA",
+     [
+      "ng",
+      "$1{,}06\\pm0{,}06$ V",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "dividiu por 2",
+    "copiou a regra p$K_a\\pm1$",
+    "não sai de $0{,}0592/n$ com $n=1$: descarte",
+    "$E^\\circ\\pm0{,}059$"
+   ]
+  },
+  {
+   "t": 12,
+   "k": "A",
+   "como": "Preparo, padronização, vantagens e cuidados de cada titulante.",
+   "estr": "Ligar cada cuidado a uma reação indesejada.",
+   "enun": "Na iodimetria, o que acontece se o meio estiver muito alcalino?",
+   "ops": [
+    "o I₂ se desproporciona e gasta-se mais titulante",
+    "o I₂ se desproporciona e gasta-se menos titulante",
+    "o O₂ oxida o I⁻ e gasta-se menos titulante",
+    "o amido reduz o I₂ e não há ponto final"
+   ],
+   "pergs": [
+    [
+     "o que o OH⁻ faz com o I₂?",
+     "Gera $\\mathrm{IO^-}$ e $\\mathrm{I^-}$."
+    ],
+    [
+     "quem é o titulante na iodimetria?",
+     "O próprio I₂."
+    ],
+    [
+     "caí na armadilha?",
+     "A oxidação do I⁻ pelo ar é o problema do meio ácido."
+    ]
+   ],
+   "passos": [
+    [
+     "PASSO 1 · MEIO ALCALINO",
+     [
+      "nr",
+      "$\\mathrm{I_2+2\\,OH^-\\rightarrow IO^-+I^-+H_2O}$",
+      ""
+     ]
+    ],
+    [
+     "PASSO 2 · VOLUME",
+     [
+      "ng",
+      "parte do titulante se perde: volume maior",
+      ""
+     ]
+    ]
+   ],
+   "alts": [
+    "I₂ consumido à parte",
+    "acertou a reação, errou o sentido",
+    "esse é o efeito do meio muito ácido",
+    "não sai da química do método: descarte"
+   ]
+  }
+ ],
+ "questoes": [
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 0,
+   "s": "Titulam-se 25,00 mL de NaCl 0,0500 mol/L com AgNO₃ 0,1000 mol/L. Qual é o pAg após 10,00 mL de titulante? $K_{ps}(\\mathrm{AgCl})=1{,}8\\times10^{-10}$.",
+   "o": [
+    "2,15",
+    "7,74",
+    "7,60",
+    "1,54"
+   ],
+   "k": "C",
+   "res": "Antes do PE sobra $\\mathrm{Cl^-}$: $0{,}250$ mmol em $35{,}00$ mL, pCl $=2{,}15$; pAg $=9{,}74-2{,}15=7{,}60$."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 0,
+   "d": true,
+   "s": "Calcule o pAg 2% antes do PE, no PE e 2% depois na titulação de 20,00 mL de NaCl 0,0400 mol/L com AgNO₃ 0,0500 mol/L. $K_{ps}=1{,}82\\times10^{-10}$.",
+   "res": "<p><i>Origem: Caderno, questão 5.</i></p><p>$V_{PE}=16{,}00$ mL; p$K_{ps}=9{,}74$.</p><p>15,68 mL: $[\\mathrm{Cl^-}]=0{,}016/35{,}68$, pAg $=6{,}39$. PE: 4,87.</p><p>16,32 mL: $[\\mathrm{Ag^+}]=0{,}016/36{,}32$, pAg $=3{,}36$.</p><p><b>Resposta:</b> 6,39; 4,87; 3,36.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 0,
+   "s": "Titulam-se 20,00 mL de KI 0,0500 mol/L com AgNO₃ 0,0500 mol/L. Qual é o pAg no ponto de equivalência? $K_{ps}(\\mathrm{AgI})=8{,}3\\times10^{-17}$.",
+   "o": [
+    "8,04",
+    "16,08",
+    "4,87",
+    "1,60"
+   ],
+   "k": "A",
+   "res": "No PE só há a dissolução do AgI: $[\\mathrm{Ag^+}]=\\sqrt{K_{ps}}$, pAg $=16{,}08/2=8{,}04$."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 0,
+   "d": true,
+   "s": "Titulam-se 30,0 mL de KI 0,0400 mol/L com AgNO₃ 0,0600 mol/L. Calcule $[\\mathrm{I^-}]$, $[\\mathrm{Ag^+}]$, pI e pAg após (a) 10,0; (b) 20,0; (c) 25,0 mL. $K_{ps}=8{,}3\\times10^{-17}$.",
+   "res": "<p><i>Origem: Caderno, questão 6.</i></p><p>$V_{PE}=20{,}0$ mL. (a) $[\\mathrm{I^-}]=0{,}600/40{,}0=0{,}0150$; $[\\mathrm{Ag^+}]=5{,}5\\times10^{-15}$.</p><p>(b) $\\sqrt{K_{ps}}=9{,}1\\times10^{-9}$.</p><p>(c) $[\\mathrm{Ag^+}]=0{,}300/55{,}0=5{,}45\\times10^{-3}$; $[\\mathrm{I^-}]=1{,}5\\times10^{-14}$.</p><p><b>Resposta:</b> pAg/pI: 14,26/1,82; 8,04/8,04; 2,26/13,82.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 0,
+   "s": "Titulam-se 20,00 mL de KBr 0,1000 mol/L com AgNO₃ 0,1000 mol/L. Qual é o pAg após 25,00 mL de titulante? $K_{ps}(\\mathrm{AgBr})=3{,}9\\times10^{-13}$.",
+   "o": [
+    "10,45",
+    "1,70",
+    "6,20",
+    "1,95"
+   ],
+   "k": "D",
+   "res": "Depois do PE manda o excesso de $\\mathrm{Ag^+}$: $0{,}500$ mmol em $45{,}00$ mL, pAg $=1{,}95$."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 0,
+   "d": true,
+   "s": "Titulam-se 50,00 mL de haleto 0,1000 mol/L com AgNO₃ 0,1000 mol/L. Para Cl⁻, Br⁻ e I⁻, calcule o pAg em 99%, 100% e 101% do $V_{PE}$ ($K_{ps}$: $1{,}82\\times10^{-10}$; $3{,}9\\times10^{-13}$; $8{,}3\\times10^{-17}$). Que relação há entre $K_{ps}$ e o salto?",
+   "res": "<p><i>Origem: Caderno, questão 8.</i></p><p>Em 99% e 101% o excesso é 0,050 mmol, então pX (antes) e pAg (depois) valem 3,30.</p><p>Antes: pAg $=$ p$K_{ps}-3{,}30$. PE: p$K_{ps}/2$.</p><p><b>Resposta:</b> Cl⁻: 6,44; 4,87; 3,30. Br⁻: 9,11; 6,20; 3,30. I⁻: 12,78; 8,04; 3,30. Menor Kps, maior salto.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 1,
+   "d": true,
+   "s": "0,8000 g de amostra com NaCl são dissolvidos em 100,0 mL. A 25,00 mL adicionam-se 35,00 mL de AgNO₃ 0,0900 mol/L; o AgCl é filtrado e o filtrado consome 8,40 mL de KSCN 0,1000 mol/L. (a) Calcule a % de NaCl (58,44). (b) Que erro ocorre sem filtrar nem usar nitrobenzeno?",
+   "res": "<p><i>Origem: Caderno, questão 10.</i></p><p>(a) $n=3{,}150-0{,}840=2{,}310$ mmol; vezes 4 dá 9,240 mmol, 540,0 mg.</p><p>(b) O SCN⁻ reage com o AgCl, gasta-se mais titulante e o cloreto sai menor.</p><p><b>Resposta:</b> 67,50% de NaCl; erro negativo.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 1,
+   "s": "A 25,00 mL de solução de KBr adicionam-se 30,00 mL de AgNO₃ 0,1000 mol/L. O excesso de prata consome 12,00 mL de KSCN 0,1000 mol/L (Fe³⁺ como indicador). Qual é a concentração de KBr?",
+   "o": [
+    "0,1200 mol/L",
+    "0,0720 mol/L",
+    "0,0480 mol/L",
+    "0,1680 mol/L"
+   ],
+   "k": "B",
+   "res": "$n_{\\mathrm{Br^-}}=3{,}000-1{,}200=1{,}800$ mmol; $1{,}800/25{,}00=0{,}0720$ mol/L."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 1,
+   "d": true,
+   "s": "2,350 g de amostra com Cl⁻ e ClO₃⁻ são dissolvidos em 250,0 mL. Uma alíquota de 50,0 mL consome 8,20 mL de AgNO₃ 0,1020 mol/L; outra, após reduzir ClO₃⁻ a Cl⁻, consome 21,10 mL. Calcule as porcentagens (35,45 e 83,45 g/mol).",
+   "res": "<p><i>Origem: Caderno, questão 11.</i></p><p>$\\mathrm{Cl^-}=0{,}8364$ mmol; total $=2{,}1522$; $\\mathrm{ClO_3^-}=1{,}3158$ mmol. Fator 5.</p><p><b>Resposta:</b> Cl⁻ 6,31% e ClO₃⁻ 23,36%.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 1,
+   "s": "Uma amostra de 0,5000 g com NaCl recebe 40,00 mL de AgNO₃ 0,1000 mol/L. O AgCl é filtrado e o filtrado consome 15,50 mL de KSCN 0,1000 mol/L. Qual é a porcentagem de NaCl (58,44 g/mol)?",
+   "o": [
+    "46,75%",
+    "28,64%",
+    "18,12%",
+    "64,87%"
+   ],
+   "k": "B",
+   "res": "Retorno: $n=4{,}000-1{,}550=2{,}450$ mmol, massa $=143{,}2$ mg, ou $28{,}64\\%$."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 1,
+   "s": "2,000 g de amostra com Cl⁻ e ClO₃⁻ são dissolvidos em 250,0 mL. Uma alíquota de 50,0 mL consome 12,00 mL de AgNO₃ 0,1000 mol/L. Outra alíquota igual, após reduzir ClO₃⁻ a Cl⁻, consome 30,00 mL. Qual é a porcentagem de ClO₃⁻ (83,45 g/mol)?",
+   "o": [
+    "7,51%",
+    "62,59%",
+    "15,95%",
+    "37,55%"
+   ],
+   "k": "D",
+   "res": "$n_{\\mathrm{ClO_3^-}}=3{,}000-1{,}200=1{,}800$ mmol por alíquota; vezes 5 e vezes 83,45 dá 751 mg, $37{,}55\\%$."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 1,
+   "d": true,
+   "s": "20,0 mL de iodeto recebem 35,00 mL de AgNO₃ 0,2150 mol/L. Após filtrar, adiciona-se Fe³⁺ e titula-se com 22,40 mL de KSCN 0,1800 mol/L. Calcule a massa de I⁻ (126,9) e a concentração em g/L. Por que o Fe³⁺ só entra depois da filtração?",
+   "res": "<p><i>Origem: Caderno, questão 12.</i></p><p>$n=7{,}525-4{,}032=3{,}493$ mmol.</p><p>O Fe³⁺ oxida o I⁻ livre ($E^\\circ_{cel}=0{,}23$ V).</p><p><b>Resposta:</b> 443,3 mg; 0,1747 mol/L; 22,16 g/L.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 2,
+   "d": true,
+   "s": "Titulam-se 40,00 mL de Fe²⁺ 0,0500 mol/L com Ce⁴⁺ 0,1000 mol/L em H₂SO₄ ($E^\\circ$: Ce 1,44; Fe 0,77). Calcule $V_{PE}$ e $E$ em 5,00; 10,00; 20,00; 25,00 e 40,00 mL.",
+   "res": "<p><i>Origem: Caderno, questão 16.</i></p><p>$V_{PE}=20{,}00$ mL. Antes: par do ferro. PE: média. Depois: par do cério.</p><p>25,00 mL: $1{,}44+0{,}0592\\log(0{,}500/2{,}000)=1{,}40$ V.</p><p><b>Resposta:</b> 0,74; 0,77; 1,105; 1,40; 1,44 V.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 2,
+   "s": "20,00 mL de Fe²⁺ 0,1000 mol/L são titulados com Ce⁴⁺ 0,1000 mol/L. Qual é o potencial após 18,00 mL? $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V; $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}72$ V.",
+   "o": [
+    "0,83 V",
+    "0,71 V",
+    "1,66 V",
+    "0,77 V"
+   ],
+   "k": "A",
+   "res": "Antes do PE: $E=0{,}77-0{,}0592\\log(0{,}200/1{,}800)=0{,}83$ V."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 2,
+   "d": true,
+   "s": "Titulam-se 30,00 mL de Sn²⁺ 0,0500 mol/L com Ce⁴⁺ 0,1000 mol/L ($E^\\circ$: Ce 1,61; Sn 0,15). Calcule $V_{PE}$ e $E$ em 10,00; 15,00; 30,00; 36,00 e 60,00 mL. Por que o PE não é a média simples?",
+   "res": "<p><i>Origem: Caderno, questão 17.</i></p><p>$V_{PE}=30{,}00$ mL.</p><p>PE: $(2\\cdot0{,}15+1{,}61)/3=0{,}637$ V: o par do Sn, com 2 elétrons, pesa o dobro.</p><p><b>Resposta:</b> 0,141; 0,15; 0,637; 1,569; 1,61 V.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 2,
+   "s": "20,00 mL de Sn²⁺ 0,0500 mol/L são titulados com Ce⁴⁺ 0,1000 mol/L. Qual é o potencial no PE? $E^\\circ(\\mathrm{Sn^{4+}/Sn^{2+}})=0{,}15$ V; $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}61$ V.",
+   "o": [
+    "0,88 V",
+    "1,12 V",
+    "0,64 V",
+    "1,46 V"
+   ],
+   "k": "C",
+   "res": "Média ponderada pelos elétrons: $(2\\cdot0{,}15+1\\cdot1{,}61)/3=0{,}64$ V."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 2,
+   "s": "25,00 mL de Sn²⁺ 0,1000 mol/L são titulados com Ce⁴⁺ 0,1000 mol/L. Qual é o potencial após 75,00 mL? $E^\\circ(\\mathrm{Sn^{4+}/Sn^{2+}})=0{,}15$ V; $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}61$ V.",
+   "o": [
+    "1,63 V",
+    "1,61 V",
+    "0,16 V",
+    "1,59 V"
+   ],
+   "k": "D",
+   "res": "PE em 50,00 mL. Excesso de $\\mathrm{Ce^{4+}}$ 2,50 mmol e $\\mathrm{Ce^{3+}}$ 5,00 mmol: $E=1{,}61-0{,}0592\\log 2=1{,}59$ V."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 3,
+   "s": "Na titulação de Fe²⁺ com KMnO₄, qual é o potencial no PE em pH 1,00? $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V; $E^\\circ(\\mathrm{MnO_4^-/Mn^{2+}})=1{,}51$ V.",
+   "o": [
+    "1,39 V",
+    "1,47 V",
+    "1,31 V",
+    "1,14 V"
+   ],
+   "k": "C",
+   "res": "$6E=0{,}77+5(1{,}51)-0{,}0592\\cdot8\\cdot \\mathrm{pH}$, logo $E=1{,}39-0{,}079\\,\\mathrm{pH}=1{,}31$ V."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 3,
+   "s": "50,00 mL de Fe²⁺ 0,1000 mol/L são titulados com KMnO₄ 0,0200 mol/L em $[\\mathrm{H^+}]=1$ mol/L. Qual é o potencial após 40,00 mL? $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V.",
+   "o": [
+    "0,73 V",
+    "0,81 V",
+    "0,78 V",
+    "1,51 V"
+   ],
+   "k": "B",
+   "res": "Cada $\\mathrm{MnO_4^-}$ oxida 5 $\\mathrm{Fe^{2+}}$: 4,00 mmol viraram $\\mathrm{Fe^{3+}}$, resta 1,00. $E=0{,}77-0{,}0592\\log(1/4)=0{,}81$ V."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 3,
+   "s": "Qual volume de KMnO₄ 0,0200 mol/L leva ao PE a titulação de 25,00 mL de Fe²⁺ 0,1200 mol/L em meio ácido?",
+   "o": [
+    "30,00 mL",
+    "150,0 mL",
+    "750,0 mL",
+    "15,00 mL"
+   ],
+   "k": "A",
+   "res": "$n_{\\mathrm{Fe}}=3{,}000$ mmol; $n_{\\mathrm{MnO_4^-}}=3{,}000/5=0{,}600$ mmol; $V=30{,}00$ mL."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 3,
+   "d": true,
+   "s": "Titulam-se 25,00 mL de Fe²⁺ 0,2000 mol/L com KMnO₄ 0,0400 mol/L ($E^\\circ$: 1,51 e 0,77). (a) $V_{PE}$ e $E$ em 6,00; 12,50; 25,00; 30,00 e 50,00 mL com $[\\mathrm{H^+}]=1$ mol/L. (b) Refaça o PE e o ponto de 30,00 mL em pH 1.",
+   "res": "<p><i>Origem: Caderno, questão 18.</i></p><p>$V_{PE}=25{,}00$ mL. PE: $E=1{,}387-0{,}0789\\,\\mathrm{pH}$.</p><p>Depois do PE o termo do pH é $-\\frac{8(0{,}0592)}{5}\\mathrm{pH}=-0{,}095\\,\\mathrm{pH}$.</p><p><b>Resposta:</b> (a) 0,740; 0,77; 1,387; 1,502; 1,51 V. (b) 1,308 e 1,407 V.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 4,
+   "s": "Para $2\\,\\mathrm{Fe^{3+}}+\\mathrm{Sn^{2+}}\\rightarrow 2\\,\\mathrm{Fe^{2+}}+\\mathrm{Sn^{4+}}$, quanto vale $\\log K_{eq}$? $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V; $E^\\circ(\\mathrm{Sn^{4+}/Sn^{2+}})=0{,}15$ V.",
+   "o": [
+    "20,9",
+    "10,5",
+    "31,1",
+    "41,9"
+   ],
+   "k": "A",
+   "res": "$E^\\circ_{cel}=0{,}62$ V e $n=2$: $\\log K=2(0{,}62)/0{,}0592=20{,}9$."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 4,
+   "d": true,
+   "s": "Para cada reação, balanceie, calcule $E^\\circ_{cel}$ e $\\log K_{eq}$ e diga se é viável: (a) Ce⁴⁺ (1,44) + Fe²⁺ (0,77); (b) Cr₂O₇²⁻ (1,33) + Fe²⁺; (c) Fe³⁺ + Sn²⁺ (0,15); (d) MnO₄⁻ (1,51) + H₂C₂O₄ ($-0{,}43$); (e) Fe³⁺ + I⁻ (0,54).",
+   "res": "<p><i>Origem: Caderno, questão 15.</i></p><p>$\\log K=nE^\\circ_{cel}/0{,}0592$, com $n$ total de elétrons: 1, 6, 2, 10 e 2.</p><p><b>Resposta:</b> (a) 0,67 V; 11,3. (b) 0,56; 56,8. (c) 0,62; 20,9. (d) 1,94; 327,7. (e) 0,23; 7,8 (no limite). Todas atendem aos critérios.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 4,
+   "s": "Qual destes oxidantes <b>não</b> serve para titular Fe²⁺? $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V.",
+   "o": [
+    "$\\mathrm{Ce^{4+}}$ ($E^\\circ=1{,}44$ V)",
+    "$\\mathrm{I_2}$ ($E^\\circ=0{,}54$ V)",
+    "$\\mathrm{Cr_2O_7^{2-}}$ ($E^\\circ=1{,}33$ V)",
+    "$\\mathrm{MnO_4^-}$ ($E^\\circ=1{,}51$ V)"
+   ],
+   "k": "B",
+   "res": "$E^\\circ_{cel}=0{,}54-0{,}77=-0{,}23$ V: a reação não é espontânea nesse sentido."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 4,
+   "s": "Qual é o menor $E^\\circ$ de um oxidante de 1 elétron capaz de titular Fe²⁺ ($E^\\circ=0{,}77$ V) com $K_{eq}\\ge10^7$?",
+   "o": [
+    "0,97 V",
+    "0,36 V",
+    "1,18 V",
+    "0,41 V"
+   ],
+   "k": "C",
+   "res": "$7=\\dfrac{1\\cdot(E^\\circ-0{,}77)}{0{,}0592}$, logo $E^\\circ=1{,}18$ V. O critério de 0,20 V sozinho daria 0,97 V."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 5,
+   "s": "25,00 mL de Ca²⁺ 0,0200 mol/L, em pH 10, são titulados com EDTA 0,0100 mol/L. Qual é o pCa após 20,00 mL?",
+   "o": [
+    "1,70",
+    "1,92",
+    "2,35",
+    "2,18"
+   ],
+   "k": "D",
+   "res": "Sobra $0{,}500-0{,}200=0{,}300$ mmol de $\\mathrm{Ca^{2+}}$ em 45,00 mL: pCa $=2{,}18$."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 5,
+   "d": true,
+   "s": "EDTA: $K_1=1{,}0\\times10^{-2}$; $K_2=2{,}2\\times10^{-3}$; $K_3=6{,}9\\times10^{-7}$; $K_4=5{,}5\\times10^{-11}$. (a) $\\alpha_4$ em pH 6, 8 e 10. (b) $K'_f$ de Ca²⁺ ($5{,}0\\times10^{10}$), Mg²⁺ ($4{,}9\\times10^{8}$) e Ba²⁺ ($5{,}8\\times10^{7}$) em pH 8 e 10. (c) Com $K'_f\\ge10^6$, quais se titulam em pH 8?",
+   "res": "<p><i>Origem: Caderno, questão 25.</i></p><p>$\\alpha_4=\\dfrac{K_1K_2K_3K_4}{h^4+K_1h^3+K_1K_2h^2+K_1K_2K_3h+K_1K_2K_3K_4}$, com $h=[\\mathrm{H^+}]$.</p><p>$K'_f=\\alpha_4K_f$.</p><p><b>Resposta:</b> α₄ = 2,2×10⁻⁵; 5,4×10⁻³; 0,35. pH 8: 2,7×10⁸, 2,6×10⁶, 3,1×10⁵; pH 10: 1,75×10¹⁰, 1,7×10⁸, 2,0×10⁷. Em pH 8: Ca e Mg.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 5,
+   "s": "50,00 mL de Ca²⁺ 0,0100 mol/L são titulados com EDTA 0,0100 mol/L. Qual é o pCa no PE? $K'_f=1{,}75\\times10^{10}$.",
+   "o": [
+    "10,24",
+    "6,12",
+    "6,27",
+    "12,54"
+   ],
+   "k": "C",
+   "res": "$[\\mathrm{CaY^{2-}}]=5{,}0\\times10^{-3}$ (diluído à metade); $x=\\sqrt{[\\mathrm{CaY}]/K'_f}=5{,}3\\times10^{-7}$, pCa $=6{,}27$."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 5,
+   "d": true,
+   "s": "Titulam-se 25,00 mL de Ca²⁺ 0,02000 mol/L com EDTA 0,01000 mol/L em pH 10 ($K_f=5{,}0\\times10^{10}$; $\\alpha_4=0{,}35$). Calcule $V_{PE}$, pCa em 0; 20,00; 50,00 e 60,00 mL e o salto entre 99,9% e 100,1%.",
+   "res": "<p><i>Origem: Caderno, questão 26.</i></p><p>$K'_f=1{,}75\\times10^{10}$; $V_{PE}=50{,}00$ mL.</p><p>PE: $x=\\sqrt{6{,}67\\times10^{-3}/K'_f}$.</p><p><b>Resposta:</b> 1,70; 2,18; 6,21; 9,54; salto de 5,18 a 7,24.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 5,
+   "s": "Para o Mg²⁺, $K_f=4{,}9\\times10^{8}$. Em pH 10, $\\alpha_4=0{,}35$. Qual é a constante condicional $K'_f$?",
+   "o": [
+    "$1{,}7\\times10^{8}$",
+    "$4{,}9\\times10^{8}$",
+    "$1{,}4\\times10^{9}$",
+    "$2{,}6\\times10^{6}$"
+   ],
+   "k": "A",
+   "res": "$K'_f=\\alpha_4K_f=0{,}35\\times4{,}9\\times10^{8}=1{,}7\\times10^{8}$."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 6,
+   "d": true,
+   "s": "Uma alíquota de 25,00 mL de solução alcalina foi titulada com HCl 0,1000 mol/L pelo método acoplado: $V_{ph}=12{,}40$ mL e, a seguir, $V_{am}=18{,}30$ mL. Identifique a composição e calcule cada espécie em mol/L e g/L (Na₂CO₃ 105,99; NaHCO₃ 84,01 g/mol).",
+   "res": "<p><i>Origem: Caderno, questão 2.</i></p><p>$V_{ph}\\lt V_{am}$: Na₂CO₃ + NaHCO₃.</p><p>Carbonato: 1,240 mmol, 0,0496 mol/L. Bicarbonato: $1{,}830-1{,}240=0{,}590$ mmol, 0,0236 mol/L.</p><p><b>Resposta:</b> Na₂CO₃ 0,0496 mol/L (5,26 g/L) e NaHCO₃ 0,0236 mol/L (1,98 g/L).</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 6,
+   "s": "Método acoplado: 25,00 mL de solução alcalina, HCl 0,1000 mol/L. Gastam-se 18,00 mL até a viragem da fenolftaleína e mais 7,00 mL até a do alaranjado de metila. Qual é a composição?",
+   "o": [
+    "NaOH 0,0280 e Na₂CO₃ 0,0440 mol/L",
+    "NaOH 0,0440 e Na₂CO₃ 0,0140 mol/L",
+    "Na₂CO₃ 0,0280 e NaHCO₃ 0,0440 mol/L",
+    "NaOH 0,0440 e Na₂CO₃ 0,0280 mol/L"
+   ],
+   "k": "D",
+   "res": "$V_{ph}>V_{am}$: NaOH + Na₂CO₃. Carbonato: 0,700 mmol; hidróxido: $1{,}800-0{,}700=1{,}100$ mmol."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 6,
+   "s": "Método desacoplado: duas alíquotas de 25,00 mL, HCl 0,1000 mol/L. Com fenolftaleína gastam-se 10,00 mL; com alaranjado de metila desde o início, 28,00 mL. Qual é a composição?",
+   "o": [
+    "Na₂CO₃ 0,0400 e NaHCO₃ 0,0720 mol/L",
+    "Na₂CO₃ 0,0400 e NaHCO₃ 0,0320 mol/L",
+    "NaOH 0,0320 e Na₂CO₃ 0,0400 mol/L",
+    "Na₂CO₃ 0,0800 e NaHCO₃ 0,0320 mol/L"
+   ],
+   "k": "B",
+   "res": "$V_{ph}\\lt\\frac12V_{am}$: carbonato + bicarbonato. $n_C=1{,}000$ mmol; $n_B=2{,}800-2(1{,}000)=0{,}800$ mmol."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 6,
+   "d": true,
+   "s": "Método desacoplado, alíquotas de 20,00 mL, HCl 0,1000 mol/L. Solução I: $V_{ph}=8{,}20$ e $V_{am}=26{,}40$ mL. Solução II: $V_{ph}=20{,}10$ e $V_{am}=30{,}20$ mL. Identifique cada composição e calcule as concentrações.",
+   "res": "<p><i>Origem: Caderno, questão 3.</i></p><p>I: $V_{ph}\\lt\\frac12V_{am}$: carbonato (0,820 mmol) e bicarbonato ($2{,}640-1{,}640=1{,}000$ mmol).</p><p>II: $V_{ph}\\gt\\frac12V_{am}$: carbonato ($3{,}020-2{,}010=1{,}010$ mmol) e NaOH ($4{,}020-3{,}020=1{,}000$ mmol).</p><p><b>Resposta:</b> I: Na₂CO₃ 0,0410 e NaHCO₃ 0,0500 mol/L. II: Na₂CO₃ 0,0505 e NaOH 0,0500 mol/L.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 6,
+   "s": "No método desacoplado, uma amostra gasta $V_{ph}=15{,}0$ mL e $V_{am}=22{,}0$ mL (volume total). O que ela contém?",
+   "o": [
+    "Na₂CO₃ e NaHCO₃",
+    "NaOH e Na₂CO₃",
+    "NaOH e NaHCO₃",
+    "apenas Na₂CO₃"
+   ],
+   "k": "B",
+   "res": "$V_{ph}=15{,}0>\\frac12V_{am}=11{,}0$: NaOH + Na₂CO₃. NaOH e NaHCO₃ não coexistem."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 6,
+   "d": true,
+   "s": "Identifique a composição (volumes de HCl em mL). Acoplado: (i) $V_{ph}=15{,}20$, $V_{am}=0$; (ii) 10,00 e 10,00; (iii) 0 e 15,20; (iv) 12,00 e 5,00. Desacoplado: (v) 10,00 e 20,00; (vi) 12,00 e 12,00; (vii) 6,00 e 20,00. Por que NaOH + NaHCO₃ não aparece?",
+   "res": "<p><i>Origem: Caderno, questão 4.</i></p><p>No acoplado compara-se $V_{ph}$ com $V_{am}$; no desacoplado, com $\\frac12V_{am}$.</p><p>$\\mathrm{OH^-+HCO_3^-\\rightarrow CO_3^{2-}+H_2O}$: as duas espécies não coexistem.</p><p><b>Resposta:</b> (i) NaOH; (ii) Na₂CO₃; (iii) NaHCO₃; (iv) NaOH + Na₂CO₃; (v) Na₂CO₃; (vi) NaOH; (vii) Na₂CO₃ + NaHCO₃.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 7,
+   "d": true,
+   "s": "Um ácido triprótico H₃A tem p$K_{a1}=2{,}20$, p$K_{a2}=7{,}00$ e p$K_{a3}=11{,}50$. Titulam-se 40,00 mL de H₃A 0,0500 mol/L com NaOH 0,1000 mol/L. (a) Quantos PE aparecem? (b) Calcule os volumes de NaOH. (c) Calcule o pH em cada PE. (d) Escolha os indicadores entre alaranjado de metila (3,1 a 4,4), vermelho de metila (4,4 a 6,2) e fenolftaleína (8,3 a 10,0).",
+   "res": "<p><i>Origem: Caderno, questão 1.</i></p><p>(a) $K_{a1}$ e $K_{a2}$ são maiores que $10^{-8}$; $K_{a3}$ não. $K_{a1}/K_{a2}=10^{4{,}8}\\ge10^4$: dois saltos.</p><p>(b) $n=2{,}000$ mmol: 20,00 e 40,00 mL.</p><p>(c) $(2{,}20+7{,}00)/2=4{,}60$; $(7{,}00+11{,}50)/2=9{,}25$.</p><p>(d) PE1: vermelho de metila. PE2: fenolftaleína.</p><p><b>Resposta:</b> 2 PE; 20,00 e 40,00 mL; pH 4,60 e 9,25.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 7,
+   "s": "H₃PO₄ tem p$K_a$ = 2,15; 7,20; 12,35. Qual é o pH no 1º ponto de equivalência da titulação com NaOH?",
+   "o": [
+    "9,78",
+    "7,20",
+    "2,15",
+    "4,68"
+   ],
+   "k": "D",
+   "res": "No 1º PE há o anfólito H₂PO₄⁻: pH $=(2{,}15+7{,}20)/2=4{,}68$."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 7,
+   "s": "Um ácido H₂A tem $K_{a1}=6{,}0\\times10^{-2}$ e $K_{a2}=5{,}0\\times10^{-5}$. O que se observa na titulação com NaOH?",
+   "o": [
+    "um único salto, com os dois prótons juntos",
+    "dois saltos distintos",
+    "um único salto, só do 1º próton",
+    "nenhum salto"
+   ],
+   "k": "A",
+   "res": "Os dois têm $K_a>10^{-8}$, mas $K_{a1}/K_{a2}=1{,}2\\times10^{3}\\lt10^{4}$."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 7,
+   "s": "20,00 mL de H₃PO₄ 0,0750 mol/L são titulados com NaOH 0,1000 mol/L até a viragem da fenolftaleína. Qual volume se gasta?",
+   "o": [
+    "15,00 mL",
+    "45,00 mL",
+    "30,00 mL",
+    "22,50 mL"
+   ],
+   "k": "C",
+   "res": "A fenolftaleína marca o 2º PE: $2\\times1{,}500$ mmol $/\\,0{,}1000=30{,}00$ mL."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 8,
+   "d": true,
+   "s": "Padroniza-se KMnO₄ com 0,2010 g de Na₂C₂O₄ (134,00), gastando 30,15 mL; o branco gasta 0,10 mL. (a) Concentração. (b) Erro relativo se o branco for ignorado. (c) Por que aquecer e por que o ponto final vem depois do PE?",
+   "res": "<p><i>Origem: Caderno, questão 22.</i></p><p>(a) $n_{MnO_4^-}=\\frac25(1{,}500)=0{,}6000$ mmol em 30,05 mL.</p><p>(c) Reação lenta no início (autocatálise pelo Mn²⁺); a cor rosa exige excesso.</p><p><b>Resposta:</b> 0,01997 mol/L; erro de −0,33%.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 8,
+   "s": "0,2010 g de Na₂C₂O₄ (134,00 g/mol) consomem 30,00 mL de KMnO₄ em meio ácido. Qual é a concentração do KMnO₄?",
+   "o": [
+    "0,05000 mol/L",
+    "0,1250 mol/L",
+    "0,01000 mol/L",
+    "0,02000 mol/L"
+   ],
+   "k": "D",
+   "res": "2 MnO₄⁻ : 5 C₂O₄²⁻. $n=1{,}500\\cdot\\frac25=0{,}600$ mmol em 30,00 mL."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 8,
+   "d": true,
+   "s": "0,1500 g de KIO₃ (214,00), com excesso de KI em meio ácido, liberam iodo que consome 28,35 mL de Na₂S₂O₃. Calcule a concentração do tiossulfato.",
+   "res": "<p><i>Origem: Caderno, questão 32.</i></p><p>1 IO₃⁻ : 3 I₂ : 6 S₂O₃²⁻. $n=6\\times0{,}7009=4{,}206$ mmol.</p><p><b>Resposta:</b> 0,1483 mol/L.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 8,
+   "d": true,
+   "s": "0,5000 g de minério, com ferro reduzido a Fe²⁺, em meio com H₃PO₄ e difenilamina sulfonato, consomem 28,40 mL de K₂Cr₂O₇ 0,01700 mol/L. (a) % Fe (55,845). (b) Papel do H₃PO₄. (c) Por que o dicromato é padrão primário?",
+   "res": "<p><i>Origem: Caderno, questão 20.</i></p><p>(a) $n_{Fe}=6\\times0{,}4828=2{,}897$ mmol, 161,8 mg.</p><p>(b) Complexa o Fe³⁺, baixa o potencial do par (cerca de 0,51 V) e remove a cor amarela.</p><p>(c) Alta pureza, estável, não higroscópico, solução estável.</p><p><b>Resposta:</b> 32,35% de Fe.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 8,
+   "d": true,
+   "s": "0,5000 g de liga: o Cu²⁺ é tratado com excesso de KI e o I₂ liberado consome 22,10 mL de S₂O₃²⁻ 0,1050 mol/L. Mostre a relação Cu²⁺ : S₂O₃²⁻ e calcule % Cu (63,55).",
+   "res": "<p><i>Origem: Caderno, questão 23.</i></p><p>$\\mathrm{2\\,Cu^{2+}+4\\,I^-\\rightarrow2\\,CuI+I_2}$ e $\\mathrm{I_2+2\\,S_2O_3^{2-}\\rightarrow2\\,I^-+S_4O_6^{2-}}$.</p><p><b>Resposta:</b> 1:1; 29,49% de Cu.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 8,
+   "d": true,
+   "s": "Dissolvem-se 0,7355 g de K₂Cr₂O₇ (294,18) em 250,00 mL. Com essa solução, 25,00 mL de Fe²⁺ consomem 22,40 mL. Calcule as duas concentrações. Sem H₃PO₄, a difenilamina sulfonato serviria?",
+   "res": "<p><i>Origem: Caderno, questão 33.</i></p><p>Dicromato: 0,01000 mol/L; $n_{Fe}=6\\times0{,}2240=1{,}344$ mmol.</p><p>Sem H₃PO₄ o salto começa em 0,95 V, acima da viragem (0,81 a 0,87 V).</p><p><b>Resposta:</b> 0,01000 e 0,05376 mol/L; não serviria.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 8,
+   "s": "0,5000 g de minério, com todo o ferro como Fe²⁺, consomem 25,00 mL de K₂Cr₂O₇ 0,01667 mol/L. Qual é a porcentagem de Fe (55,85 g/mol)?",
+   "o": [
+    "4,66%",
+    "23,28%",
+    "27,93%",
+    "9,31%"
+   ],
+   "k": "C",
+   "res": "1 Cr₂O₇²⁻ : 6 Fe²⁺. $n_{Fe}=6\\times0{,}4168=2{,}501$ mmol, massa 139,7 mg."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 8,
+   "d": true,
+   "s": "0,4500 g de pó de comprimidos de FeSO₄·7H₂O (278,01), em H₂SO₄ diluído, consomem 25,40 mL de Ce⁴⁺ 0,0500 mol/L. Calcule o teor do sal e de Fe (55,845). Por que $E^\\circ$ do cério muda entre H₂SO₄ e HClO₄?",
+   "res": "<p><i>Origem: Caderno, questão 21.</i></p><p>1:1: 1,270 mmol.</p><p>O sulfato complexa e estabiliza o Ce⁴⁺ (1,44 V); o perclorato quase não complexa (1,70 V).</p><p><b>Resposta:</b> 78,46% de FeSO₄·7H₂O e 15,76% de Fe.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 8,
+   "d": true,
+   "s": "DQO: 20,00 mL de amostra são refluxados com 10,00 mL de K₂Cr₂O₇ 0,04167 mol/L. A sobra consome 18,20 mL de Fe²⁺ 0,1000 mol/L; o branco consome 25,00 mL. Com 1 Cr₂O₇²⁻ equivalente a 1,5 O₂, calcule a DQO em mg/L.",
+   "res": "<p><i>Origem: Caderno, questão 24.</i></p><p>$\\Delta n_{Fe}=0{,}680$ mmol; dicromato consumido $=0{,}1133$ mmol; $O_2=0{,}1700$ mmol $=5{,}44$ mg.</p><p><b>Resposta:</b> 272,0 mg O₂/L.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 8,
+   "s": "0,4000 g de latão são dissolvidos e tratados com excesso de KI. O I₂ liberado consome 20,00 mL de Na₂S₂O₃ 0,1000 mol/L. Qual é a porcentagem de Cu (63,55 g/mol)?",
+   "o": [
+    "15,89%",
+    "31,78%",
+    "63,55%",
+    "7,94%"
+   ],
+   "k": "B",
+   "res": "2 Cu²⁺ geram 1 I₂, que gasta 2 S₂O₃²⁻: relação 1:1. $2{,}000$ mmol de Cu, 127,1 mg."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 9,
+   "d": true,
+   "s": "1,000 g de amostra com Al recebe 50,00 mL de EDTA 0,05000 mol/L. O excesso consome 18,20 mL de Zn²⁺ 0,02500 mol/L. Calcule % Al (26,98) e explique o retorno.",
+   "res": "<p><i>Origem: Caderno, questão 29.</i></p><p>$n_{Al}=2{,}500-0{,}455=2{,}045$ mmol.</p><p>O Al³⁺ reage devagar, hidrolisa e bloqueia o indicador.</p><p><b>Resposta:</b> 5,52% de Al.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 9,
+   "s": "100,0 mL de água, em pH 10 com negro de eriocromo T, consomem 15,00 mL de EDTA 0,01000 mol/L. Qual é a dureza em mg/L de CaCO₃ (100,09 g/mol)?",
+   "o": [
+    "150,1 mg/L",
+    "15,01 mg/L",
+    "60,12 mg/L",
+    "300,3 mg/L"
+   ],
+   "k": "A",
+   "res": "$0{,}1500$ mmol $\\times100{,}09=15{,}01$ mg em 0,1000 L."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 9,
+   "s": "1,000 g de amostra com alumínio recebe 50,00 mL de EDTA 0,0500 mol/L. O excesso consome 20,00 mL de Zn²⁺ 0,0250 mol/L. Qual é a porcentagem de Al (26,98 g/mol)?",
+   "o": [
+    "5,40%",
+    "6,75%",
+    "1,35%",
+    "8,09%"
+   ],
+   "k": "A",
+   "res": "$n_{Al}=2{,}500-0{,}500=2{,}000$ mmol, 53,96 mg."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 9,
+   "d": true,
+   "s": "25,00 mL de Hg²⁺ recebem excesso de Mg-EDTA; o Mg²⁺ liberado consome 18,40 mL de EDTA 0,0100 mol/L. Calcule a concentração em mol/L e g/L (200,59) e a condição sobre as constantes.",
+   "res": "<p><i>Origem: Caderno, questão 30.</i></p><p>1:1: 0,1840 mmol.</p><p>É preciso $K_f$(Hg-EDTA) maior que $K_f$(Mg-EDTA).</p><p><b>Resposta:</b> 7,36×10⁻³ mol/L; 1,476 g/L.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 9,
+   "s": "25,00 mL de solução de Hg²⁺ são tratados com excesso de Mg-EDTA. O Mg²⁺ liberado consome 15,00 mL de EDTA 0,0100 mol/L. Qual é a concentração de Hg²⁺?",
+   "o": [
+    "0,01200 mol/L",
+    "0,00600 mol/L",
+    "0,00300 mol/L",
+    "0,01667 mol/L"
+   ],
+   "k": "B",
+   "res": "Deslocamento 1:1: $n_{Hg}=n_{Mg}=0{,}150$ mmol em 25,00 mL."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 9,
+   "d": true,
+   "s": "100,0 mL de água em pH 10 com NET consomem 12,45 mL de EDTA 0,01000 mol/L. (a) Dureza em mg/L de CaCO₃ (100,09). (b) Com Zn²⁺ e Cu²⁺ presentes, como evitar a interferência e por que em meio básico?",
+   "res": "<p><i>Origem: Caderno, questão 31.</i></p><p>(a) 0,1245 mmol em 0,1000 L.</p><p>(b) Mascarar com CN⁻; em meio ácido forma-se HCN, tóxico.</p><p><b>Resposta:</b> 124,6 mg/L.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 9,
+   "d": true,
+   "s": "O NET tem p$K_a$ 6,3 e 11,6 (H₂Ind⁻ vermelho, HInd²⁻ azul, Ind³⁻ laranja); os complexos metálicos são vermelhos. (a) Cor do indicador livre em pH 5, 9 e 12 e faixa útil. (b) Com $K'_f$(Ca-NET) $=2{,}50\\times10^{5}$ e $K'_f$(Ca-EDTA) $=1{,}75\\times10^{10}$, calcule a razão e o pCa da transição. (c) Cai no salto de 5,18 a 7,24?",
+   "res": "<p><i>Origem: Caderno, questão 28.</i></p><p>A viragem é em pCa $=\\log K'_f$(Ca-NET).</p><p><b>Resposta:</b> vermelho, azul, laranja; faixa cerca de 7 a 11; razão 7,0×10⁴; pCa 5,40; sim, perto do limite inferior.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 10,
+   "d": true,
+   "s": "Mohr: 50,00 mL de NaCl 0,0500 mol/L com AgNO₃ 0,0500 mol/L ($K_{ps}$: AgCl $1{,}8\\times10^{-10}$; Ag₂CrO₄ $1{,}2\\times10^{-12}$). (a) Que $[\\mathrm{CrO_4^{2-}}]$ faz o precipitado vermelho surgir no PE? (b) Com cromato $2{,}5\\times10^{-3}$ mol/L ($V\\approx100$ mL), qual o erro de titulação? (c) Justifique a faixa de pH 6,5 a 10,5.",
+   "res": "<p><i>Origem: Caderno, questão 9.</i></p><p>(a) $[\\mathrm{Ag^+}]_{PE}^2=1{,}8\\times10^{-10}$; $[\\mathrm{CrO_4^{2-}}]=6{,}7\\times10^{-3}$.</p><p>(b) $[\\mathrm{Ag^+}]=2{,}19\\times10^{-5}$ e $[\\mathrm{Cl^-}]=8{,}2\\times10^{-6}$; excesso $=1{,}37\\times10^{-3}$ mmol $=0{,}027$ mL.</p><p>(c) Abaixo, o cromato vira dicromato; acima, a prata precipita como óxido.</p><p><b>Resposta:</b> 6,7×10⁻³ mol/L; erro de +0,027 mL (+0,055%).</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 10,
+   "s": "Na determinação de cloreto por Volhard, o AgCl não foi filtrado nem se usou nitrobenzeno. Qual é a consequência?",
+   "o": [
+    "erro positivo: o SCN⁻ também reage com o AgCl",
+    "nenhum erro: o AgCl é menos solúvel que o AgSCN",
+    "erro negativo: o SCN⁻ também reage com o AgCl",
+    "erro positivo: o Fe³⁺ oxida o cloreto"
+   ],
+   "k": "C",
+   "res": "O AgCl é mais solúvel que o AgSCN. Gasta-se mais SCN⁻ e $n_{Cl}=n_{Ag}-n_{SCN}$ sai menor."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 10,
+   "d": true,
+   "s": "Calcule a constante de $\\mathrm{AgX(s)+SCN^-\\rightleftharpoons AgSCN(s)+X^-}$ para Cl⁻, Br⁻ e I⁻ ($K_{ps}$: $1{,}8\\times10^{-10}$; $3{,}9\\times10^{-13}$; $8{,}3\\times10^{-17}$; AgSCN $7{,}1\\times10^{-13}$). Qual haleto exige filtração ou nitrobenzeno e que erro ocorre sem isso?",
+   "res": "<p><i>Origem: Caderno, questão 13.</i></p><p>$K=K_{ps}(\\mathrm{AgX})/K_{ps}(\\mathrm{AgSCN})$.</p><p><b>Resposta:</b> 2,5×10² (Cl⁻); 0,55 (Br⁻); 1,2×10⁻⁴ (I⁻). Só o cloreto exige cuidado; erro negativo.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 10,
+   "s": "No método de Fajans, qual escolha de indicador e meio está de acordo com a aula?",
+   "o": [
+    "eosina para Cl⁻ em pH 2",
+    "fluoresceína para Br⁻ em pH 2",
+    "cromato para I⁻ em pH 7",
+    "fluoresceína para Cl⁻ em pH 7 a 8"
+   ],
+   "k": "D",
+   "res": "A fluoresceína (p$K_a$ 6,4) precisa estar desprotonada. A eosina adsorve forte demais para o cloreto."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 10,
+   "s": "No método de Mohr, o que acontece se o pH ficar abaixo de 6,5?",
+   "o": [
+    "a prata precipita como óxido",
+    "o AgCl se dissolve por completo",
+    "o cromato vira dicromato e o ponto final atrasa",
+    "o ponto final se adianta, pois há mais cromato livre"
+   ],
+   "k": "C",
+   "res": "Em meio ácido o $\\mathrm{CrO_4^{2-}}$ é consumido; precisa-se de mais $\\mathrm{Ag^+}$ para o precipitado vermelho. O óxido de prata é problema de pH alto."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 10,
+   "d": true,
+   "s": "A fluoresceína tem p$K_a=6{,}4$ e a eosina cerca de 2,0. (a) Fração aniônica da fluoresceína em pH 4,0; 6,4 e 7,5. (b) Da eosina em pH 3,0. (c) Qual indicador para Cl⁻ em pH 7 e para Br⁻ em pH 3? (d) Papel da dextrina.",
+   "res": "<p><i>Origem: Caderno, questão 14.</i></p><p>$\\alpha=1/(1+10^{\\,pK_a-pH})$.</p><p>O indicador precisa ser ânion para adsorver no sólido carregado positivamente depois do PE.</p><p><b>Resposta:</b> (a) 0,4%; 50%; 92,6%. (b) 90,9%. (c) fluoresceína; eosina. (d) mantém o coloide disperso.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 11,
+   "s": "Um indicador redox tem $E^\\circ=0{,}84$ V e troca 2 elétrons. Qual é, aproximadamente, a sua faixa de transição?",
+   "o": [
+    "0,81 a 0,87 V",
+    "0,78 a 0,90 V",
+    "0,72 a 0,96 V",
+    "0,825 a 0,855 V"
+   ],
+   "k": "A",
+   "res": "$E^\\circ\\pm0{,}0592/n=0{,}84\\pm0{,}030$ V."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 11,
+   "d": true,
+   "s": "Para as titulações das questões 16, 17 e 18 do caderno (Fe/Ce com 1,44 V; Sn/Ce com 1,61 V; Fe/MnO₄⁻ em pH 0), determine o salto entre 99,9% e 100,1% do $V_{PE}$ e diga se servem a ferroína (1,06 V, $n=1$) e a difenilamina sulfonato (0,84 V, $n=2$). O que usar quando $E^\\circ_{cel}$ é pequeno?",
+   "res": "<p><i>Origem: Caderno, questão 19.</i></p><p>O salto vai de $E^\\circ_{analito}+3(0{,}0592/n)$ a $E^\\circ_{titulante}-3(0{,}0592/n)$.</p><p>Ferroína: 1,00 a 1,12 V. Difenilamina: 0,81 a 0,87 V.</p><p><b>Resposta:</b> 0,95 a 1,26; 0,24 a 1,43; 0,95 a 1,47 V. Ferroína serve nas três; difenilamina só em Sn/Ce; salto pequeno pede potenciometria.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 11,
+   "s": "Uma titulação redox tem $E^\\circ_{cel}$ de apenas 0,30 V. Qual detecção de ponto final é a confiável, segundo a aula?",
+   "o": [
+    "qualquer indicador redox geral",
+    "autoindicação pelo titulante",
+    "goma de amido, em qualquer sistema",
+    "potenciometria"
+   ],
+   "k": "D",
+   "res": "Com $E^\\circ_{cel}\\le0{,}40$ V o salto é pequeno; o amido é específico para iodo."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 11,
+   "s": "Comparando as curvas Fe²⁺/Ce⁴⁺ e Sn²⁺/Ce⁴⁺, o que vale para a segunda?",
+   "o": [
+    "o PE fica no centro exato do salto",
+    "o PE se desloca para o lado do par do Sn, que troca mais elétrons",
+    "o PE se desloca para o lado do par do Ce",
+    "o salto é menor que o da curva com ferro"
+   ],
+   "k": "B",
+   "res": "Reação não simétrica: média ponderada pelos elétrons. O salto é maior, pois $E^\\circ_{cel}$ é maior."
+  },
+  {
+   "b": "sim",
+   "g": "a",
+   "t": 12,
+   "s": "Por que se usa H₂SO₄, e não HCl, na permanganometria?",
+   "o": [
+    "o HCl reduz a acidez do meio",
+    "o MnO₄⁻ oxida o Cl⁻ e consome titulante",
+    "o Cl⁻ precipita o Mn²⁺",
+    "o H₂SO₄ é o indicador da titulação"
+   ],
+   "k": "B",
+   "res": "O consumo extra de permanganato causa erro por excesso."
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 12,
+   "d": true,
+   "s": "Classifique como iodimetria ou iodometria: (a) ácido ascórbico titulado com I₂; (b) Cu²⁺ com excesso de KI e tiossulfato; (c) padronização do tiossulfato com KIO₃. Quando se adiciona o amido e por quê?",
+   "res": "<p><i>Origem: Caderno, questão 34.</i></p><p>Iodimetria: o I₂ é o titulante. Iodometria: o analito libera I₂, titulado depois.</p><p>Na iodometria o amido entra perto do fim, pois com muito I₂ o complexo se desfaz devagar.</p><p><b>Resposta:</b> (a) iodimetria; (b) e (c) iodometria.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "b",
+   "t": 12,
+   "s": "Na iodometria, por que a goma de amido só é adicionada perto do fim?",
+   "o": [
+    "o amido reduz o tiossulfato no início",
+    "o complexo azul só se forma em meio sem I⁻",
+    "o amido acelera a volatilização do I₂",
+    "com muito iodo, o complexo retém I₂ e distorce o ponto final"
+   ],
+   "k": "D",
+   "res": "Adiciona-se quando a solução já está amarelo-pálida."
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 12,
+   "d": true,
+   "s": "Responda em poucas linhas: (a) por que o Fe³⁺ não pode estar presente antes de precipitar todo o iodeto no Volhard? (b) Por que o Mohr não serve para I⁻ e SCN⁻? (c) Por que o ponto final do KMnO₄ vem depois do PE e como se corrige? (d) Que condição o complexo metal-indicador deve satisfazer? (e) O que aumenta o salto nas curvas redox e argentimétrica?",
+   "res": "<p><i>Origem: Caderno, questão 35.</i></p><p>(a) Oxida I⁻ a I₂. (b) AgI e AgSCN adsorvem íons e o ponto final fica difuso.</p><p>(c) A cor exige excesso; corrige-se com branco. (d) $K'_f$(M-Ind) menor que $K'_f$(M-EDTA), com viragem dentro do salto.</p><p><b>Resposta:</b> (e) redox: maior diferença de E°; argentimetria: menor Kps e maiores concentrações.</p>"
+  },
+  {
+   "b": "sim",
+   "g": "c",
+   "t": 12,
+   "s": "Na dicromatometria do ferro, qual é o papel do H₃PO₄?",
+   "o": [
+    "complexar o Fe³⁺, baixando o potencial do par e descolorindo-o",
+    "reduzir o Fe³⁺ a Fe²⁺",
+    "oxidar o indicador antes da titulação",
+    "precipitar o Cr³⁺ formado"
+   ],
+   "k": "A",
+   "res": "O potencial do par do ferro cai (cerca de 0,51 V) e o indicador vira dentro do salto."
+  },
+  {
+   "b": "sli",
+   "g": "pre",
+   "t": 0,
+   "s": "Calcule o pAg 2% antes do PE, no PE e 2% após o ponto de equivalência na titulação de 10,0 mL de solução 0,05 mol/L de NaBr com uma solução 0,0250 mol/L de nitrato de prata. Dado: $K_{ps}=3{,}9\\times10^{-13}$.",
+   "o": [
+    "3,47; 6,20; 8,93",
+    "8,94; 12,41; 3,48",
+    "8,94; 6,20; 3,48",
+    "8,76; 6,20; 3,30"
+   ],
+   "k": "C",
+   "res": "PE em 20,0 mL. Em 19,6 mL: pBr $=3{,}47$, pAg $=8{,}94$. PE: $12{,}41/2$. Em 20,4 mL: excesso de 0,010 mmol em 30,4 mL.",
+   "rot": "Slides, exercício 1"
+  },
+  {
+   "b": "sli",
+   "g": "pre",
+   "t": 0,
+   "d": true,
+   "rot": "Slides, exercício 2",
+   "s": "Titulou-se 40,0 mL de solução 0,050 mol/L de brometo de potássio com uma solução 0,080 mol/L de nitrato de prata. Calcule as concentrações dos íons brometo e prata após as adições de titulante: a) 20,0 mL; b) 25,0 mL; c) 30,0 mL. Dado: $K_{ps}=3{,}9\\times10^{-13}$.",
+   "res": "<p>$n_{Br^-}=2{,}00$ mmol; $V_{PE}=25{,}0$ mL.</p><p>a) Sobra 0,40 mmol de $\\mathrm{Br^-}$ em 60,0 mL: $[\\mathrm{Br^-}]=6{,}67\\times10^{-3}$; $[\\mathrm{Ag^+}]=K_{ps}/[\\mathrm{Br^-}]=5{,}85\\times10^{-11}$.</p><p>b) PE: $[\\mathrm{Ag^+}]=[\\mathrm{Br^-}]=\\sqrt{K_{ps}}=6{,}24\\times10^{-7}$.</p><p>c) Excesso de 0,40 mmol de $\\mathrm{Ag^+}$ em 70,0 mL: $[\\mathrm{Ag^+}]=5{,}71\\times10^{-3}$; $[\\mathrm{Br^-}]=6{,}83\\times10^{-11}$.</p><p><b>Resposta:</b> concentrações em mol/L como acima.</p>"
+  },
+  {
+   "b": "sli",
+   "g": "pre",
+   "t": 1,
+   "s": "30,0 mL de uma solução desconhecida de iodeto foram tratados com 50,0 mL de AgNO₃ 0,365 mol/L. Após remoção do precipitado por filtração, adicionou-se Fe³⁺ ao filtrado e titulou-se com KSCN 0,287 mol/L; foram necessários 37,60 mL para a solução ficar vermelha. Determine a massa de iodeto (126,9 g/mol).",
+   "o": [
+    "0,947 g",
+    "2,32 g",
+    "1,37 g",
+    "3,69 g"
+   ],
+   "k": "A",
+   "res": "$n_{I^-}=18{,}25-10{,}79=7{,}46$ mmol; vezes 126,9 g/mol.",
+   "rot": "Slides, exercício 13"
+  },
+  {
+   "b": "sli",
+   "g": "pre",
+   "t": 1,
+   "d": true,
+   "rot": "Slides, exercício 12",
+   "s": "Dissolveu-se 1,998 g de Cl⁻ e ClO₄⁻ em água suficiente para 250,0 mL. O cloreto em uma alíquota de 50,0 mL foi titulado com 13,97 mL de AgNO₃ 0,08551 mol/L. Uma segunda alíquota de 50,0 mL foi tratada com V₂(SO₄)₃ para reduzir o ClO₄⁻ a Cl⁻: $\\mathrm{ClO_4^-+4\\,V_2(SO_4)_3+12\\,H_2O\\rightarrow Cl^-+12\\,SO_4^{2-}+8\\,VO^{2+}+8\\,H_3O^+}$. A amostra reduzida foi titulada com 40,12 mL do mesmo AgNO₃. Calcule a % de Cl⁻ (35,5 g/mol) e de ClO₄⁻ (99,5 g/mol) na amostra.",
+   "res": "<p>Alíquota 1: $0{,}08551\\times13{,}97=1{,}1946$ mmol de $\\mathrm{Cl^-}$.</p><p>Alíquota 2: $0{,}08551\\times40{,}12=3{,}4307$ mmol de $\\mathrm{Cl^-+ClO_4^-}$; logo $\\mathrm{ClO_4^-}=2{,}2361$ mmol (1:1).</p><p>Fator da alíquota 5. $\\mathrm{Cl^-}$: $5\\times1{,}1946\\times35{,}5=212{,}0$ mg. $\\mathrm{ClO_4^-}$: $5\\times2{,}2361\\times99{,}5=1112$ mg.</p><p><b>Resposta:</b> 10,61% de Cl⁻ e 55,68% de ClO₄⁻.</p>"
+  },
+  {
+   "b": "sli",
+   "g": "red",
+   "t": 2,
+   "s": "Titulação de 25,00 mL de Fe²⁺ 0,100 mol/L com Ce⁴⁺ 0,100 mol/L. $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}72$ V; $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V. Potencial após 5,0 mL:",
+   "o": [
+    "0,81 V",
+    "0,73 V",
+    "0,77 V",
+    "1,68 V"
+   ],
+   "k": "B",
+   "res": "$E=0{,}77-0{,}0592\\log(2{,}0/0{,}5)=0{,}73$ V.",
+   "rot": "Slides redox, exemplo 1 (5 mL)"
+  },
+  {
+   "b": "sli",
+   "g": "red",
+   "t": 2,
+   "s": "Titulação de 25,00 mL de Fe²⁺ 0,100 mol/L com Ce⁴⁺ 0,100 mol/L. $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}72$ V; $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V. Potencial no PE:",
+   "o": [
+    "0,95 V",
+    "0,48 V",
+    "1,25 V",
+    "2,49 V"
+   ],
+   "k": "C",
+   "res": "Reação simétrica: $(0{,}77+1{,}72)/2=1{,}25$ V.",
+   "rot": "Slides redox, exemplo 1 (PE)"
+  },
+  {
+   "b": "sli",
+   "g": "red",
+   "t": 2,
+   "s": "Titulação de 25,00 mL de Fe²⁺ 0,100 mol/L com Ce⁴⁺ 0,100 mol/L. $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}72$ V; $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V. Potencial após 30,00 mL:",
+   "o": [
+    "1,76 V",
+    "1,72 V",
+    "0,73 V",
+    "1,68 V"
+   ],
+   "k": "D",
+   "res": "$E=1{,}72-0{,}0592\\log(2{,}5/0{,}5)=1{,}68$ V.",
+   "rot": "Slides redox, exemplo 1 (30 mL)"
+  },
+  {
+   "b": "sli",
+   "g": "red",
+   "t": 2,
+   "d": true,
+   "rot": "Slides redox, exemplo 2",
+   "s": "Titulação de 25,00 mL de Sn²⁺ 0,100 mol/L com Ce⁴⁺ 0,100 mol/L ($E^\\circ$: Ce 1,61 V; Sn⁴⁺/Sn²⁺ 0,15 V). Escreva a reação, calcule $V_{PE}$ e o potencial após 10,0; 25,0; 50,0; 60,0 e 100,0 mL. Deduza a expressão do potencial no PE.",
+   "res": "<p>$\\mathrm{Sn^{2+}+2\\,Ce^{4+}\\rightarrow Sn^{4+}+2\\,Ce^{3+}}$; $V_{PE}=50{,}00$ mL.</p><p>10,0 mL: $0{,}15-0{,}0296\\log(2{,}0/0{,}5)=0{,}13$ V. 25,0 mL: $E=0{,}15$ V.</p><p>PE: somando $2E=2(0{,}15)-\\dots$ e $E=1{,}61-\\dots$, os logaritmos se anulam: $3E=2(0{,}15)+1{,}61$, $E=0{,}64$ V.</p><p>60,0 mL: $1{,}61-0{,}0592\\log(5{,}0/1{,}0)=1{,}57$ V. 100,0 mL: $E=1{,}61$ V.</p><p><b>Resposta:</b> 0,13; 0,15; 0,64; 1,57; 1,61 V.</p>"
+  },
+  {
+   "b": "sli",
+   "g": "red",
+   "t": 4,
+   "s": "Titulação de 25,00 mL de Fe²⁺ 0,100 mol/L com Ce⁴⁺ 0,100 mol/L. $E^\\circ(\\mathrm{Ce^{4+}/Ce^{3+}})=1{,}72$ V; $E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0{,}77$ V. Qual é a ordem de grandeza de $K_{eq}$?",
+   "o": [
+    "$10^{16}$",
+    "$10^{8}$",
+    "$10^{32}$",
+    "$10^{42}$"
+   ],
+   "k": "A",
+   "res": "$\\log K=1\\cdot0{,}95/0{,}0592=16{,}05$ (o slide dá $1{,}12\\times10^{16}$).",
+   "rot": "Slides redox, exemplo 1 (Keq)"
+  },
+  {
+   "b": "sli",
+   "g": "red",
+   "t": 3,
+   "d": true,
+   "rot": "Slides redox, exemplo 3",
+   "s": "Titulação de 50,00 mL de Fe²⁺ 0,100 mol/L com KMnO₄ 0,0200 mol/L ($E^\\circ$: Mn 1,51 V; Fe 0,77 V). Calcule $V_{PE}$ e o potencial após 10,0; 25,0; 50,0; 60,0 e 100,0 mL, com $[\\mathrm{H^+}]=1{,}0$ mol/L. Mostre como o pH altera o potencial no PE.",
+   "res": "<p>1 $\\mathrm{MnO_4^-}$ : 5 $\\mathrm{Fe^{2+}}$; $V_{PE}=50{,}00$ mL.</p><p>10,0 mL: $0{,}77-0{,}0592\\log(4{,}0/1{,}0)=0{,}73$ V. 25,0 mL: 0,77 V.</p><p>PE: $6E=0{,}77+5(1{,}51)-0{,}0592\\cdot8\\,\\mathrm{pH}$, logo $E=1{,}39-0{,}079\\,\\mathrm{pH}$; em pH 0, 1,39 V.</p><p>60,0 mL: $1{,}51-\\frac{0{,}0592}{5}\\log(1{,}0/0{,}2)=1{,}50$ V. 100,0 mL: 1,51 V.</p><p><b>Resposta:</b> 0,73; 0,77; 1,39; 1,50; 1,51 V; o potencial no PE cai 0,079 V por unidade de pH.</p>"
+  },
+  {
+   "b": "sli",
+   "g": "com",
+   "t": 5,
+   "d": true,
+   "rot": "Slides EDTA, curva",
+   "s": "Construa a curva da titulação de 50,00 mL de Ca²⁺ 0,01000 mol/L com EDTA 0,01000 mol/L em pH 10 ($K_f=5{,}0\\times10^{10}$; $\\alpha_4=0{,}35$): calcule $K'_f$, $V_{PE}$ e pCa após 0; 20,00; 50,00 e 60,00 mL.",
+   "res": "<p>$K'_f=0{,}35\\times5{,}0\\times10^{10}=1{,}8\\times10^{10}$; $V_{PE}=50{,}00$ mL.</p><p>0 mL: pCa $=2{,}000$. 20,00 mL: 0,300 mmol em 70,00 mL, pCa $=2{,}368$.</p><p>PE: $x=\\sqrt{5{,}0\\times10^{-3}/1{,}8\\times10^{10}}=5{,}3\\times10^{-7}$, pCa $=6{,}28$.</p><p>60,00 mL: $[\\mathrm{Ca^{2+}}]=\\dfrac{4{,}545\\times10^{-3}}{1{,}8\\times10^{10}\\times9{,}09\\times10^{-4}}=2{,}8\\times10^{-10}$, pCa $=9{,}56$.</p><p><b>Resposta:</b> pCa = 2,000; 2,368; 6,28; 9,56.</p>"
+  }
+ ]
+};
+/* =================== FIM DOS DADOS: o motor vem abaixo =================== */
+</script>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]},svg:{fontCache:"global"},startup:{typeset:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const L="ABCDEFG";
+const seen={};
+const Q=PROVA.questoes.map(q=>{const base=[q.b,q.g,q.t].join("-");seen[base]=(seen[base]||0)+1;return{...q,id:base+"-"+seen[base]}});
+
+/* conferência dos dados: erro de digitação aparece na tela em vez de virar gabarito errado */
+const errs=[];
+Q.forEach(q=>{
+  const w=q.rot||q.id,b=PROVA.bancos.find(x=>x.id===q.b);
+  if(!b)errs.push(w+": banco inexistente");else if(!b.grupos.some(g=>g[0]===q.g))errs.push(w+": grupo inexistente");
+  if(!PROVA.tipos[q.t])errs.push(w+": tipo inexistente");
+  if(q.d){if(!q.res)errs.push(w+": discursiva sem resolução")}
+  else if(!q.o||q.o.length<2||q.o.length>6)errs.push(w+": use de 2 a 6 alternativas");
+  else{if(L.indexOf(q.k)<0||L.indexOf(q.k)>=q.o.length||q.k.length!==1)errs.push(w+": gabarito fora das alternativas");
+    if(new Set(q.o).size!==q.o.length)errs.push(w+": alternativas repetidas")}
+});
+if(errs.length){$("errors").hidden=false;$("errors").innerHTML="<b>Erros nos dados:</b><br>"+errs.join("<br>")}
+
+const KEY="simulado:"+PROVA.id;
+let st={b:PROVA.bancos[0].id,g:{},filter:[],ans:{},shown:{},txt:{},open:{},graded:false,onlyWrong:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.ans)Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const RS=(PROVA.resolucoes||[]).map(x=>({...x,id:"res-"+x.t})).sort((a,b)=>a.t-b.t);
+const BANKS=PROVA.bancos.concat(RS.length?[{id:"res",nome:"Resoluções",dica:"Uma questão nova de cada tipo, resolvida passo a passo e comentada.",grupos:[["*","Todas"]]}]:[]);
+const bank=()=>BANKS.find(b=>b.id===st.b)||BANKS[0];
+const solving=()=>bank().id==="res";
+const group=()=>st.g[bank().id]||bank().grupos[0][0];
+const inGroup=()=>Q.filter(q=>q.b===bank().id&&(group()==="*"||q.g===group()));
+const selected=()=>inGroup().filter(q=>!st.filter.length||st.filter.includes(q.t));
+const right=q=>st.ans[q.id]===q.k&&!st.shown[q.id];
+const shownQs=()=>selected().filter(q=>!(st.graded&&st.onlyWrong&&right(q)));
+
+/* desfazer: guarda as marcações antes de qualquer ação que apaga */
+let backup=null;
+const MARKS=["ans","shown","txt","open"];
+function wipe(qs){if(!qs.some(q=>MARKS.some(m=>st[m][q.id])))return; /* nada a apagar: preserva o desfazer anterior */
+  backup={};MARKS.forEach(m=>backup[m]={...st[m]});qs.forEach(q=>MARKS.forEach(m=>delete st[m][q.id]));$("undo").disabled=false}
+
+/* LaTeX: compõe só o que ainda tem a classe "tex", em lotes pequenos, para o clique responder na hora */
+let composing=false;
+async function typeset(){
+  const mj=window.MathJax;if(composing||!(mj&&mj.startup&&mj.startup.promise))return;
+  composing=true;
+  try{
+    await mj.startup.promise;document.body.classList.add("mj");
+    let lote;
+    while((lote=nextLot()).length){
+      await mj.typesetPromise(lote);mj.typesetClear(lote);
+      lote.forEach(e=>e.classList.remove("tex"));
+      await new Promise(ok=>setTimeout(ok,0));
+    }
+  }catch(e){document.body.classList.remove("mj")}
+  composing=false;
+}
+
+/* o lote se mede pelo tamanho do conteúdo: uma resolução inteira vale um lote. Painel fechado fica por último */
+function nextLot(){
+  const els=[...document.querySelectorAll(".tex")],p=els.indexOf($("panel"));
+  if(p>=0&&$("panel").hidden)els.push(...els.splice(p,1));
+  const lot=[];let size=0;
+  for(const e of els){lot.push(e);size+=e.innerHTML.length;if(size>2500||lot.length>=6)break}
+  return lot;
+}
+/* com a página parada, compõe as resoluções fora da tela, para a aba abrir pronta */
+function warm(){
+  const box=document.createElement("div");box.setAttribute("aria-hidden","true");
+  box.style.cssText=`position:absolute;left:-10000px;top:0;height:0;overflow:hidden;visibility:hidden;width:${$("main").clientWidth}px`;
+  box.append(...RS.map(solution).filter(el=>!el.isConnected));
+  document.body.append(box);typeset();
+}
+
+/* cada questão é montada e composta uma única vez; depois só muda o estado e o lugar */
+const cards={};
+function card(q){
+  if(cards[q.id])return cards[q.id];
+  if(q.d){const d=document.createElement("article");d.className="q tex";
+    d.innerHTML=`<div class="st"><b class="n">${q.rot?q.rot+".":""}</b>${q.s}</div><textarea class="resp" rows="5" data-txt="${q.id}" aria-label="Sua resposta" placeholder="Escreva sua resolução aqui, ou faça no papel"></textarea><button class="reveal" data-sol="${q.id}">Ver resolução</button><div class="sol" hidden><div class="val">${q.res}</div><p class="plbl">COMPARE COM A SUA E MARQUE</p><div class="ops"><button class="op" data-q="${q.id}" data-l="A"><span>Acertei</span></button><button class="op" data-q="${q.id}" data-l="B"><span>Errei ou acertei só em parte</span></button></div></div>`;
+    return cards[q.id]=d}
+  const opts=PROVA.naoSei&&q.ns!==false?q.o.concat(["Não sei"]):q.o;
+  const long=q.o.some(x=>x.length>40);
+  const el=document.createElement("article");el.className="q tex";
+  el.innerHTML=`<div class="st"><b class="n">${q.rot?q.rot+".":""}</b>${q.s}</div><div class="ops${long?" col":""}">`+
+    opts.map((x,j)=>`<button class="op" data-q="${q.id}" data-l="${L[j]}"><i>(${L[j]})</i><span>${x}</span><span class="mark"></span></button>`).join("")+
+    `</div><button class="reveal" data-r="${q.id}" data-dica="A questão não conta como acerto.">Ver resposta<span class="touch"> (a questão não conta como acerto)</span></button>`;
+  return cards[q.id]=el;
+}
+function question(q,i){
+  const el=card(q),done=!!(st.graded||st.shown[q.id]),mine=st.ans[q.id];
+  if(q.d){const open=!!(st.graded||st.open[q.id]),t=el.querySelector("textarea");
+    if(!q.rot&&i!==undefined)el.querySelector(".n").textContent=`Questão ${i+1}.`;
+    el.querySelector(".sol").hidden=!open;el.querySelector(".reveal").hidden=open;
+    if(t.value!==(st.txt[q.id]||""))t.value=st.txt[q.id]||"";
+    el.querySelectorAll(".op").forEach(x=>{const on=mine===x.dataset.l;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on);x.disabled=st.graded});
+    return el}
+  if(!q.rot&&i!==undefined)el.querySelector(".n").textContent=`Questão ${i+1}.`;
+  el.querySelectorAll(".op").forEach(x=>{const l=x.dataset.l,key=done&&l===q.k,wrong=done&&mine===l&&l!==q.k;
+    x.classList.toggle("sel",mine===l);x.classList.toggle("key",key);x.classList.toggle("wrong",wrong);
+    x.setAttribute("aria-pressed",mine===l);x.disabled=done;
+    x.lastElementChild.textContent=wrong?"✗ sua":key?"✓ certa":""});
+  el.querySelector(".reveal").hidden=done;
+  if(done){if(!el.val){el.val=document.createElement("div");el.val.className="val tex";el.val.innerHTML=`Resposta: <b>${q.k}</b>. ${q.res||""}`}el.append(el.val)}
+  else if(el.val)el.val.remove();
+  return el;
+}
+
+/* aba Resoluções: uma questão resolvida por tipo, no formato dos blocos 2.0 */
+const solved={};
+const exams=t=>new Set(Q.filter(q=>q.b==="ant"&&q.t===t).map(q=>q.g)).size;
+const node=n=>Array.isArray(n[0])?`<div class="nrow">${n.map(node).join("")}</div>`:`<div class="node ${n[0]}"><div class="t">${n[1]}</div>${n[2]?`<div class="s">${n[2]}</div>`:""}</div>`;
+const arrow='<div class="ar"></div>';
+function solution(x){
+  if(solved[x.id])return solved[x.id];
+  const n=exams(x.t),k=L.indexOf(x.k),col=inner=>`<div class="g4 down">${x.ops.map((_,j)=>j===k?inner:"<div></div>").join("")}</div>`;
+  const el=document.createElement("article");el.className="rbox tex";
+  el.innerHTML=`<div class="hd">Exercício resolvido · ${x.origem||"[Criada]"}${n?` · tipo presente em ${n} ${n>1?"provas":"prova"}`:""}</div><div class="bd">`+
+    `<p><b>Como reconhecer.</b> ${x.como} <b>Estratégia.</b> ${x.estr}</p>`+
+    `<div class="enun"><b>Enunciado.</b> ${x.enun}<div class="alts${x.ops.some(o=>o.length>40)?" col":""}">${x.ops.map((o,j)=>`<span><b>(${L[j]})</b> ${o}</span>`).join("")}</div></div>`+
+    `<div class="lbl">RACIOCÍNIO PARA ESSE TIPO DE QUESTÃO</div><div class="enun">${x.pergs.map(([p,a],j)=>`<p><b>Pergunta ${j===x.pergs.length-1?"final":j+1}: ${p}</b> ${a}</p>`).join("")}</div>`+
+    `<div class="lbl">EVOLUÇÃO DAS CONTAS</div><div class="dk">${x.passos.map(([rot,...ns])=>`<div class="plbl">${rot}</div>${ns.map(node).join(arrow)}`).join(arrow)}`+
+    `<div class="plbl">AS ALTERNATIVAS</div><div class="g4">${x.ops.map((o,j)=>node([j===k?"ng":"nr",`(${L[j]}) ${o}`,x.alts[j]])).join("")}</div>`+
+    col(arrow)+col(node(["ng",`Resposta: (${x.k})`]))+`<div class="solo">${arrow}${node(["ng",`Resposta: (${x.k})`])}</div></div></div>`;
+  return solved[x.id]=el;
+}
+const legend='<div class="dk key"><div class="nrow"><div class="node nn"><div class="t">Passo</div></div><div class="node no"><div class="t">Dado</div></div><div class="node nbl"><div class="t">Conta</div></div><div class="node ng"><div class="t">Resultado</div></div><div class="node nr"><div class="t">Armadilha</div></div></div></div>';
+
+function listOfTypes(rows){
+  const n=rows.length,c=Math.max(2,Math.ceil(n/8));
+  return `<div class="list" style="--c:${c};--r:${Math.ceil(n/c)||1};--r2:${Math.ceil(n/2)||1}">${rows.join("")}</div>`;
+}
+
+function label(){$("tipos").textContent=(st.filter.length?`Filtros (${st.filter.length}) `:"Filtros ")+($("panel").hidden?"▾":"▴")}
+
+function render(){
+  const b=bank(),res=solving(),all=res?RS:inGroup(),qs=res?RS.filter(x=>!st.filter.length||st.filter.includes(x.t)):shownQs();
+  $("grupos").hidden=res;
+  document.querySelectorAll(".tools").forEach(x=>x.hidden=res);document.querySelector(".end").hidden=res;
+  $("bancos").hidden=BANKS.length<2;
+  $("bancos").innerHTML=BANKS.map(x=>`<button data-k="${x.id}" aria-pressed="${x.id===b.id}"${x.dica?` data-dica="${x.dica.replace(/"/g,"&quot;")}"`:""}>${x.nome}</button>`).join("");
+  $("bdica").textContent=b.dica||"";
+  $("grupos").innerHTML=b.grupos.concat(b.grupos.length>1?[["*","Todas"]]:[]).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===group()}">${n}</button>`).join("");
+  label();
+  fill($("panel"),`<p class="hint touch">${$("tipos").dataset.dica}</p>`+
+    listOfTypes(PROVA.tipos.map((name,t)=>{const g=all.filter(q=>q.t===t);if(!g.length)return"";return `<div class="row"><label><input type="checkbox" data-t="${t}" aria-label="Filtrar ${name}"${st.filter.includes(t)?" checked":""}></label><a href="#tipo-${t}" data-go="${t}">${t+1}. ${name}</a><span data-count="${t}"></span></div>`}).filter(Boolean))+(st.filter.length?'<button class="reveal" id="clearf">Mostrar todos os tipos</button>':""));
+  let i=0;
+  const secs=PROVA.tipos.map((name,t)=>{const g=qs.filter(q=>q.t===t);if(!g.length)return null;
+    const s=document.createElement("section");s.className="tipo";s.id="tipo-"+t;
+    s.innerHTML=`<h2${name.includes("$")?' class="tex"':""}>Tipo ${t+1}: ${name}</h2>`;
+    s.append(...g.map(q=>res?solution(q):question(q,i++)));return s}).filter(Boolean);
+  if(res&&secs.length){const k=document.createElement("div");k.innerHTML=legend;secs.unshift(k.firstElementChild)}
+  if(secs.length)$("main").replaceChildren(...secs);
+  else $("main").innerHTML=`<p>${st.graded&&st.onlyWrong?"Nenhuma questão errada nesta seleção.":"Nenhuma questão nesta seleção. Desmarque algum em Filtros."}</p>`;
+  results();tally();typeset();
+}
+/* só redesenha o painel e o resultado quando o texto muda */
+const drawn=new WeakMap();
+function fill(el,html){if(drawn.get(el)===html)return;drawn.set(el,html);el.innerHTML=html;el.classList.add("tex")}
+
+function results(){
+  const el=$("result");el.hidden=!st.graded;if(!st.graded)return;
+  const qs=selected(),ok=qs.filter(right).length;
+  const weak=PROVA.tipos.map((name,t)=>{const g=qs.filter(q=>q.t===t);return{t,name,n:g.length,ok:g.filter(right).length}}).filter(x=>x.ok<x.n).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n);
+  const nota=Math.round(100*ok/(qs.length||1))/10; /* a faixa usa o mesmo valor que aparece na tela */
+  el.dataset.faixa=nota<4?"baixa":nota<6?"media":nota<8?"boa":"otima";
+  fill(el,`<h2>Nota: ${nota.toFixed(1).replace(".",",")} ${ok}/${qs.length} certos</h2><div class="in">`+
+    (weak.length?`<b>O que revisar, do pior para o melhor</b>`+weak.map(x=>`<div class="weak"><span>${x.t+1}. ${x.name} (${x.ok}/${x.n})</span><button class="btn" data-train="${x.t}">Refazer este tipo</button></div>`).join("")+`<p><button class="btn go" id="onlyw">${st.onlyWrong?"Ver todas":"Ver só as erradas"}</button></p>`:"<b>Tudo certo nesta seleção.</b>")+`</div>`);
+}
+
+function tally(){
+  const qs=selected(),n=qs.filter(q=>st.ans[q.id]||st.shown[q.id]).length;
+  /* a barra enche e muda de cor; completa, ela dá lugar ao botão Corrigir */
+  const total=qs.length,pct=total?100*n/total:0,full=total>0&&n===total,p=$("prog");
+  p.firstElementChild.style.width=pct+"%";
+  p.dataset.faixa=pct<25?"baixa":pct<50?"media":pct<75?"boa":"otima";
+  p.setAttribute("aria-valuemax",total);p.setAttribute("aria-valuenow",n);
+  p.hidden=st.graded||full;
+  $("grade").hidden=st.graded||!full;
+  $("back").hidden=!st.graded;
+  $("topo").querySelectorAll("[data-act]").forEach(x=>{const o=$(x.dataset.act);x.hidden=o.hidden;x.disabled=o.disabled});
+  if(solving()){p.hidden=true;$("grade").hidden=true;return}
+  document.querySelectorAll("[data-count]").forEach(s=>{const g=inGroup().filter(q=>q.t===+s.dataset.count),d=g.filter(q=>st.ans[q.id]||st.shown[q.id]).length;s.textContent=`${d}/${g.length}`});
+}
+
+const redraw=()=>{const y=scrollY;save();render();scrollTo(0,y)};
+const leave=()=>{st.graded=false;st.onlyWrong=false};
+
+$("main").addEventListener("click",e=>{
+  const op=e.target.closest(".op"),rv=e.target.closest("[data-r]");
+  if(op){const id=op.dataset.q;if(st.ans[id]===op.dataset.l)delete st.ans[id];else st.ans[id]=op.dataset.l;
+    op.parentNode.querySelectorAll(".op").forEach(x=>{const on=st.ans[id]===x.dataset.l;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)});save();tally()}
+  if(rv){const id=rv.dataset.r;st.shown[id]=true;save();question(Q.find(q=>q.id===id));tally();typeset()} /* só esta questão muda */
+});
+$("main").addEventListener("click",e=>{const s=e.target.closest("[data-sol]");if(!s)return;const id=s.dataset.sol;st.open[id]=true;save();question(Q.find(q=>q.id===id));typeset()});
+$("main").addEventListener("input",e=>{const id=e.target.dataset.txt;if(!id)return;if(e.target.value)st.txt[id]=e.target.value;else delete st.txt[id];save()});
+$("bancos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.b=b.dataset.k;st.filter=[];leave();save();render()});
+$("grupos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.g[bank().id]=b.dataset.k;leave();save();render()});
+/* abrir e fechar só mostra ou esconde: redesenhar as questões refaz todo o LaTeX e trava a tela */
+const setPanel=open=>{$("panel").hidden=!open;$("tipos").setAttribute("aria-expanded",open);label()};
+$("tipos").addEventListener("click",()=>setPanel($("panel").hidden));
+/* um clique no nome ou na caixa filtra; dois cliques (ou toques) no mesmo nome levam até o tipo.
+   No nome, a caixa marca na hora e o filtro espera o intervalo do clique duplo. Pelo teclado, Enter no nome vai ao tipo.
+   O intervalo é contado aqui porque nem todo celular informa o toque duplo */
+let last={t:null,at:0},wait=0;
+function apply(){
+  clearTimeout(wait);
+  const boxes=[...$("panel").querySelectorAll("input[data-t]")],listed=boxes.map(x=>+x.dataset.t);
+  const next=st.filter.filter(t=>!listed.includes(t)).concat(boxes.filter(x=>x.checked).map(x=>+x.dataset.t));
+  if(next.length===st.filter.length&&next.every(t=>st.filter.includes(t)))return;
+  st.filter=next;leave();redraw();
+}
+$("panel").addEventListener("change",apply);
+$("panel").addEventListener("click",e=>{
+  if(e.target.id==="clearf"){clearTimeout(wait);st.filter=[];leave();redraw();return}
+  const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();
+  if(e.detail){
+    const box=a.parentNode.querySelector("input"),twice=last.t===a.dataset.go&&e.timeStamp-last.at<400;
+    box.checked=!box.checked; /* o segundo clique desfaz a marcação do primeiro */
+    last={t:twice?null:a.dataset.go,at:e.timeStamp};
+    if(!twice){clearTimeout(wait);wait=setTimeout(apply,400);return}
+  }
+  apply();
+  const drop=st.filter.length&&!st.filter.includes(+a.dataset.go),changed=drop||st.onlyWrong;
+  if(drop)st.filter=[];
+  st.onlyWrong=false;setPanel(false);if(changed){save();render()}
+  const t=$("tipo-"+a.dataset.go);if(t)t.scrollIntoView();
+});
+$("result").addEventListener("click",e=>{
+  const tr=e.target.closest("[data-train]");
+  if(tr){const t=+tr.dataset.train;st.g[bank().id]=bank().grupos.length>1?"*":bank().grupos[0][0];st.filter=[t];leave();wipe(selected());save();render();scrollTo(0,0)}
+  if(e.target.id==="onlyw"){st.onlyWrong=!st.onlyWrong;redraw()}
+});
+$("grade").addEventListener("click",()=>{st.graded=true;st.onlyWrong=false;save();render();scrollTo(0,0)});
+$("back").addEventListener("click",()=>{leave();save();render();scrollTo(0,0)});
+$("reset").addEventListener("click",()=>{wipe(selected());leave();redraw()});
+$("undo").addEventListener("click",()=>{if(!backup)return;MARKS.forEach(m=>st[m]=backup[m]);backup=null;$("undo").disabled=true;redraw()});
+
+/* os botões do topo acionam os do fim da página, que guardam o estado */
+$("topo").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)$(b.dataset.act).click()});
+
+/* dica flutuante: só depois de 1,2 s com o mouse parado (ou foco pelo teclado) */
+const tip=$("tip");let tipWait=0,tipOn=null;
+function hideTip(){clearTimeout(tipWait);tip.hidden=true}
+function armTip(el){hideTip();tipOn=el;tipWait=setTimeout(()=>{if(!el.isConnected)return;tip.textContent=el.dataset.dica;tip.style.left=tip.style.top="0";tip.hidden=false;
+  const a=el.getBoundingClientRect(),t=tip.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(a.left,document.documentElement.clientWidth-t.width-8))+"px";
+  tip.style.top=(a.bottom+8+t.height<innerHeight?a.bottom+8:a.top-t.height-8)+"px"},1200)}
+const withTip=e=>e.target.closest?e.target.closest("[data-dica]"):null;
+addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const el=withTip(e);
+  if(!el){if(tipOn){tipOn=null;hideTip()}}else if(el!==tipOn||tip.hidden)armTip(el)});
+addEventListener("focusin",e=>{const el=withTip(e);if(el&&el.matches(":focus-visible"))armTip(el)});
+["pointerdown","keydown","scroll","focusout"].forEach(n=>addEventListener(n,hideTip,{passive:true}));
+document.documentElement.addEventListener("pointerleave",hideTip);
+
+document.title=PROVA.titulo+" ("+PROVA.disciplina+")";
+$("disc").textContent=PROVA.disciplina;$("titulo").textContent=PROVA.titulo;$("sub").textContent=PROVA.subtitulo;
+render();
+addEventListener("load",()=>{typeset();if(RS.length)setTimeout(warm,800)});
+}
+</script>
+</body>
+</html>
