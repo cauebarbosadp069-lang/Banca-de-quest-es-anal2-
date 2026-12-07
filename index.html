@@ -131,6 +131,9 @@ mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:2px 0;marg
 .resp{display:block;width:100%;margin-top:10px;padding:8px 12px;font:inherit;color:var(--ink);background:#fff;border:1.4px solid var(--rule);border-radius:9px;resize:vertical}
 .resp:focus-visible{outline:3px solid var(--main);outline-offset:2px}
 .sol .val p{margin:4px 0}
+.sol .val ol{margin:4px 0;padding-left:22px}
+.sol .val li{margin:6px 0}
+.sol .aviso{font-size:.8em;opacity:.6;margin:2px 0 8px}
 .sol .plbl{margin:10px 0 0}
 #errors{background:var(--badbg);border:2px solid var(--bad);padding:10px 14px;margin-top:12px;font-size:var(--s)}
 .end{font-size:var(--s);color:var(--mute);padding-top:24px}
@@ -1016,7 +1019,7 @@ const PROVA={
    "t": 0,
    "d": true,
    "s": "Calcule o pAg 2% antes do PE, no PE e 2% depois na titulação de 20,00 mL de NaCl 0,0400 mol/L com AgNO₃ 0,0500 mol/L. $K_{ps}=1{,}82\\times10^{-10}$.",
-   "res": "<p><i>Origem: Caderno, questão 5.</i></p><p>$V_{PE}=16{,}00$ mL; p$K_{ps}=9{,}74$.</p><p>15,68 mL: $[\\mathrm{Cl^-}]=0{,}016/35{,}68$, pAg $=6{,}39$. PE: 4,87.</p><p>16,32 mL: $[\\mathrm{Ag^+}]=0{,}016/36{,}32$, pAg $=3{,}36$.</p><p><b>Resposta:</b> 6,39; 4,87; 3,36.</p>"
+   "res": "<p><i>Origem: Caderno, questão 5.</i></p><ol><li>$n_{Cl}=20{,}00\\times0{,}0400$ $=0{,}800$ mmol, então $V_{PE}=16{,}00$ mL. Os pontos são 15,68 e 16,32 mL.</li><li>p$K_{ps}=-\\log(1{,}82\\times10^{-10})$ $=9{,}74$.</li><li><b>2% antes:</b> sobra 2% do cloreto, 0,016 mmol, em 35,68 mL: $[Cl^-]=4{,}48\\times10^{-4}$, pCl $=3{,}35$.</li><li>pAg $=9{,}74-3{,}35$ $=6{,}39$.</li><li><b>PE:</b> pAg $=$ p$K_{ps}/2$ $=4{,}87$.</li><li><b>2% depois:</b> excesso de 0,016 mmol de $\\mathrm{Ag^+}$ em 36,32 mL: $[Ag^+]=4{,}41\\times10^{-4}$, pAg $=3{,}36$.</li></ol><p><b>Resposta:</b> 6,39; 4,87; 3,36.</p>"
   },
   {
    "b": "sim",
@@ -1038,7 +1041,7 @@ const PROVA={
    "t": 0,
    "d": true,
    "s": "Titulam-se 30,0 mL de KI 0,0400 mol/L com AgNO₃ 0,0600 mol/L. Calcule $[\\mathrm{I^-}]$, $[\\mathrm{Ag^+}]$, pI e pAg após (a) 10,0; (b) 20,0; (c) 25,0 mL. $K_{ps}=8{,}3\\times10^{-17}$.",
-   "res": "<p><i>Origem: Caderno, questão 6.</i></p><p>$V_{PE}=20{,}0$ mL. (a) $[\\mathrm{I^-}]=0{,}600/40{,}0=0{,}0150$; $[\\mathrm{Ag^+}]=5{,}5\\times10^{-15}$.</p><p>(b) $\\sqrt{K_{ps}}=9{,}1\\times10^{-9}$.</p><p>(c) $[\\mathrm{Ag^+}]=0{,}300/55{,}0=5{,}45\\times10^{-3}$; $[\\mathrm{I^-}]=1{,}5\\times10^{-14}$.</p><p><b>Resposta:</b> pAg/pI: 14,26/1,82; 8,04/8,04; 2,26/13,82.</p>"
+   "res": "<p><i>Origem: Caderno, questão 6.</i></p><ol><li>$n_{I}=30{,}0\\times0{,}0400$ $=1{,}200$ mmol, $V_{PE}=20{,}0$ mL e p$K_{ps}=16{,}08$.</li><li><b>(a) 10,0 mL:</b> sobram $1{,}200-0{,}600$ $=0{,}600$ mmol em 40,0 mL: $[I^-]=0{,}0150$, pI $=1{,}82$.</li><li>$[Ag^+]=K_{ps}/[I^-]$ $=5{,}5\\times10^{-15}$, pAg $=16{,}08-1{,}82$ $=14{,}26$.</li><li><b>(b) 20,0 mL (PE):</b> $[Ag^+]=[I^-]=\\sqrt{K_{ps}}$ $=9{,}1\\times10^{-9}$, pAg $=$ pI $=8{,}04$.</li><li><b>(c) 25,0 mL:</b> excesso de $1{,}500-1{,}200$ $=0{,}300$ mmol em 55,0 mL: $[Ag^+]=5{,}45\\times10^{-3}$, pAg $=2{,}26$.</li><li>$[I^-]=K_{ps}/[Ag^+]$ $=1{,}5\\times10^{-14}$, pI $=13{,}82$.</li></ol><p><b>Resposta:</b> pAg/pI: 14,26/1,82; 8,04/8,04; 2,26/13,82.</p>"
   },
   {
    "b": "sim",
@@ -1060,7 +1063,7 @@ const PROVA={
    "t": 0,
    "d": true,
    "s": "Titulam-se 50,00 mL de haleto 0,1000 mol/L com AgNO₃ 0,1000 mol/L. Para Cl⁻, Br⁻ e I⁻, calcule o pAg em 99%, 100% e 101% do $V_{PE}$ ($K_{ps}$: $1{,}82\\times10^{-10}$; $3{,}9\\times10^{-13}$; $8{,}3\\times10^{-17}$). Que relação há entre $K_{ps}$ e o salto?",
-   "res": "<p><i>Origem: Caderno, questão 8.</i></p><p>Em 99% e 101% o excesso é 0,050 mmol, então pX (antes) e pAg (depois) valem 3,30.</p><p>Antes: pAg $=$ p$K_{ps}-3{,}30$. PE: p$K_{ps}/2$.</p><p><b>Resposta:</b> Cl⁻: 6,44; 4,87; 3,30. Br⁻: 9,11; 6,20; 3,30. I⁻: 12,78; 8,04; 3,30. Menor Kps, maior salto.</p>"
+   "res": "<p><i>Origem: Caderno, questão 8.</i></p><ol><li>$n_X=50{,}00\\times0{,}1000$ $=5{,}000$ mmol e $V_{PE}=50{,}00$ mL.</li><li>p$K_{ps}$: AgCl 9,74; AgBr 12,41; AgI 16,08.</li><li><b>99% (49,50 mL):</b> sobra 0,050 mmol de haleto em 99,50 mL, pX $=3{,}30$. Então pAg $=$ p$K_{ps}-3{,}30$: 6,44; 9,11; 12,78.</li><li><b>100%:</b> pAg $=$ p$K_{ps}/2$: 4,87; 6,20; 8,04.</li><li><b>101% (50,50 mL):</b> excesso de 0,050 mmol de prata em 100,50 mL, pAg $=3{,}30$ para os três.</li><li>O ramo depois do PE é igual; o de antes sobe com p$K_{ps}$. Quanto menor o $K_{ps}$, maior o salto.</li></ol><p><b>Resposta:</b> Cl⁻: 6,44; 4,87; 3,30. Br⁻: 9,11; 6,20; 3,30. I⁻: 12,78; 8,04; 3,30. Menor Kps, maior salto.</p>"
   },
   {
    "b": "sim",
@@ -1068,7 +1071,7 @@ const PROVA={
    "t": 1,
    "d": true,
    "s": "0,8000 g de amostra com NaCl são dissolvidos em 100,0 mL. A 25,00 mL adicionam-se 35,00 mL de AgNO₃ 0,0900 mol/L; o AgCl é filtrado e o filtrado consome 8,40 mL de KSCN 0,1000 mol/L. (a) Calcule a % de NaCl (58,44). (b) Que erro ocorre sem filtrar nem usar nitrobenzeno?",
-   "res": "<p><i>Origem: Caderno, questão 10.</i></p><p>(a) $n=3{,}150-0{,}840=2{,}310$ mmol; vezes 4 dá 9,240 mmol, 540,0 mg.</p><p>(b) O SCN⁻ reage com o AgCl, gasta-se mais titulante e o cloreto sai menor.</p><p><b>Resposta:</b> 67,50% de NaCl; erro negativo.</p>"
+   "res": "<p><i>Origem: Caderno, questão 10.</i></p><ol><li><b>(a)</b> Prata adicionada: $35{,}00\\times0{,}0900$ $=3{,}150$ mmol.</li><li>Prata que sobrou: $8{,}40\\times0{,}1000$ $=0{,}840$ mmol de $\\mathrm{SCN^-}$.</li><li>Cloreto na alíquota: $3{,}150-0{,}840$ $=2{,}310$ mmol.</li><li>Fator $100{,}0/25{,}00=4$: no balão há 9,240 mmol.</li><li>Massa: $9{,}240\\times58{,}44=540{,}0$ mg. Teor: $540{,}0/800{,}0=67{,}50\\%$.</li><li><b>(b)</b> AgSCN é menos solúvel que AgCl, então o $\\mathrm{SCN^-}$ dissolve o AgCl e gasta-se titulante a mais.</li><li>A sobra de prata parece maior e o cloreto sai menor: erro negativo.</li></ol><p><b>Resposta:</b> 67,50% de NaCl; erro negativo.</p>"
   },
   {
    "b": "sim",
@@ -1090,7 +1093,7 @@ const PROVA={
    "t": 1,
    "d": true,
    "s": "2,350 g de amostra com Cl⁻ e ClO₃⁻ são dissolvidos em 250,0 mL. Uma alíquota de 50,0 mL consome 8,20 mL de AgNO₃ 0,1020 mol/L; outra, após reduzir ClO₃⁻ a Cl⁻, consome 21,10 mL. Calcule as porcentagens (35,45 e 83,45 g/mol).",
-   "res": "<p><i>Origem: Caderno, questão 11.</i></p><p>$\\mathrm{Cl^-}=0{,}8364$ mmol; total $=2{,}1522$; $\\mathrm{ClO_3^-}=1{,}3158$ mmol. Fator 5.</p><p><b>Resposta:</b> Cl⁻ 6,31% e ClO₃⁻ 23,36%.</p>"
+   "res": "<p><i>Origem: Caderno, questão 11.</i></p><ol><li>Alíquota 1 (só cloreto): $n_{Cl}=8{,}20\\times0{,}1020$ $=0{,}8364$ mmol.</li><li>Alíquota 2 (reduzida): total $=21{,}10\\times0{,}1020$ $=2{,}1522$ mmol.</li><li>Como $\\mathrm{ClO_3^-}$ vira $\\mathrm{Cl^-}$ (1:1): $n_{ClO_3}=2{,}1522-0{,}8364$ $=1{,}3158$ mmol.</li><li>Fator $250{,}0/50{,}0=5$.</li><li>$\\mathrm{Cl^-}$: $5\\times0{,}8364\\times35{,}45$ $=148{,}3$ mg, ou $6{,}31\\%$ de 2350 mg.</li><li>$\\mathrm{ClO_3^-}$: $5\\times1{,}3158\\times83{,}45$ $=549{,}0$ mg, ou $23{,}36\\%$.</li></ol><p><b>Resposta:</b> Cl⁻ 6,31% e ClO₃⁻ 23,36%.</p>"
   },
   {
    "b": "sim",
@@ -1126,7 +1129,7 @@ const PROVA={
    "t": 1,
    "d": true,
    "s": "20,0 mL de iodeto recebem 35,00 mL de AgNO₃ 0,2150 mol/L. Após filtrar, adiciona-se Fe³⁺ e titula-se com 22,40 mL de KSCN 0,1800 mol/L. Calcule a massa de I⁻ (126,9) e a concentração em g/L. Por que o Fe³⁺ só entra depois da filtração?",
-   "res": "<p><i>Origem: Caderno, questão 12.</i></p><p>$n=7{,}525-4{,}032=3{,}493$ mmol.</p><p>O Fe³⁺ oxida o I⁻ livre ($E^\\circ_{cel}=0{,}23$ V).</p><p><b>Resposta:</b> 443,3 mg; 0,1747 mol/L; 22,16 g/L.</p>"
+   "res": "<p><i>Origem: Caderno, questão 12.</i></p><ol><li>Prata adicionada: $35{,}00\\times0{,}2150$ $=7{,}525$ mmol.</li><li>Prata em excesso: $22{,}40\\times0{,}1800$ $=4{,}032$ mmol.</li><li>Iodeto: $7{,}525-4{,}032=3{,}493$ mmol.</li><li>Massa: $3{,}493\\times126{,}9=443{,}3$ mg.</li><li>Concentração: $3{,}493/20{,}0=0{,}1747$ mol/L, ou $443{,}3/20{,}0=22{,}16$ g/L.</li><li>O $\\mathrm{Fe^{3+}}$ oxidaria o $\\mathrm{I^-}$ livre a $\\mathrm{I_2}$ ($E^\\circ_{cel}=0{,}77-0{,}54$ $=0{,}23$ V). Depois de precipitar e filtrar não há iodeto livre.</li></ol><p><b>Resposta:</b> 443,3 mg; 0,1747 mol/L; 22,16 g/L.</p>"
   },
   {
    "b": "sim",
@@ -1134,7 +1137,7 @@ const PROVA={
    "t": 2,
    "d": true,
    "s": "Titulam-se 40,00 mL de Fe²⁺ 0,0500 mol/L com Ce⁴⁺ 0,1000 mol/L em H₂SO₄ ($E^\\circ$: Ce 1,44; Fe 0,77). Calcule $V_{PE}$ e $E$ em 5,00; 10,00; 20,00; 25,00 e 40,00 mL.",
-   "res": "<p><i>Origem: Caderno, questão 16.</i></p><p>$V_{PE}=20{,}00$ mL. Antes: par do ferro. PE: média. Depois: par do cério.</p><p>25,00 mL: $1{,}44+0{,}0592\\log(0{,}500/2{,}000)=1{,}40$ V.</p><p><b>Resposta:</b> 0,74; 0,77; 1,105; 1,40; 1,44 V.</p>"
+   "res": "<p><i>Origem: Caderno, questão 16.</i></p><ol><li>$n_{Fe}=40{,}00\\times0{,}0500$ $=2{,}000$ mmol; reação 1:1, $V_{PE}=20{,}00$ mL.</li><li><b>5,00 mL:</b> 0,500 mmol de $\\mathrm{Fe^{3+}}$ e 1,500 de $\\mathrm{Fe^{2+}}$: $E=0{,}77-0{,}0592\\log3$ $=0{,}74$ V.</li><li><b>10,00 mL:</b> metade do PE, $E=0{,}77$ V.</li><li><b>20,00 mL (PE):</b> $(0{,}77+1{,}44)/2$ $=1{,}105$ V.</li><li><b>25,00 mL:</b> 2,000 mmol de $\\mathrm{Ce^{3+}}$ e 0,500 de excesso: $E=1{,}44-0{,}0592\\log4$ $=1{,}40$ V.</li><li><b>40,00 mL:</b> excesso igual ao $\\mathrm{Ce^{3+}}$, $E=1{,}44$ V.</li></ol><p><b>Resposta:</b> 0,74; 0,77; 1,105; 1,40; 1,44 V.</p>"
   },
   {
    "b": "sim",
@@ -1148,7 +1151,7 @@ const PROVA={
     "0,77 V"
    ],
    "k": "A",
-   "res": "Antes do PE: $E=0{,}77-0{,}0592\\log(0{,}200/1{,}800)=0{,}83$ V."
+   "res": "Antes do PE: $E=0{,}77-0{,}0592\\log(0{,}200/1{,}800)$ $=0{,}83$ V."
   },
   {
    "b": "sim",
@@ -1156,7 +1159,7 @@ const PROVA={
    "t": 2,
    "d": true,
    "s": "Titulam-se 30,00 mL de Sn²⁺ 0,0500 mol/L com Ce⁴⁺ 0,1000 mol/L ($E^\\circ$: Ce 1,61; Sn 0,15). Calcule $V_{PE}$ e $E$ em 10,00; 15,00; 30,00; 36,00 e 60,00 mL. Por que o PE não é a média simples?",
-   "res": "<p><i>Origem: Caderno, questão 17.</i></p><p>$V_{PE}=30{,}00$ mL.</p><p>PE: $(2\\cdot0{,}15+1{,}61)/3=0{,}637$ V: o par do Sn, com 2 elétrons, pesa o dobro.</p><p><b>Resposta:</b> 0,141; 0,15; 0,637; 1,569; 1,61 V.</p>"
+   "res": "<p><i>Origem: Caderno, questão 17.</i></p><ol><li>$\\mathrm{Sn^{2+}+2\\,Ce^{4+}\\rightarrow Sn^{4+}+2\\,Ce^{3+}}$. $n_{Sn}=1{,}500$ mmol, então $V_{PE}=30{,}00$ mL.</li><li><b>10,00 mL:</b> 0,500 mmol de $\\mathrm{Sn^{4+}}$ e 1,000 de $\\mathrm{Sn^{2+}}$: $E=0{,}15-0{,}0296\\log2$ $=0{,}141$ V.</li><li><b>15,00 mL:</b> metade do PE, $E=0{,}15$ V.</li><li><b>30,00 mL (PE):</b> $E=(2\\times0{,}15+1{,}61)/3$ $=0{,}637$ V.</li><li><b>36,00 mL:</b> 3,000 mmol de $\\mathrm{Ce^{3+}}$ e 0,600 de excesso: $E=1{,}61-0{,}0592\\log5$ $=1{,}569$ V.</li><li><b>60,00 mL:</b> razão 1, $E=1{,}61$ V.</li><li>O PE não é a média simples porque o par do Sn troca 2 elétrons e pesa o dobro.</li></ol><p><b>Resposta:</b> 0,141; 0,15; 0,637; 1,569; 1,61 V.</p>"
   },
   {
    "b": "sim",
@@ -1234,7 +1237,7 @@ const PROVA={
    "t": 3,
    "d": true,
    "s": "Titulam-se 25,00 mL de Fe²⁺ 0,2000 mol/L com KMnO₄ 0,0400 mol/L ($E^\\circ$: 1,51 e 0,77). (a) $V_{PE}$ e $E$ em 6,00; 12,50; 25,00; 30,00 e 50,00 mL com $[\\mathrm{H^+}]=1$ mol/L. (b) Refaça o PE e o ponto de 30,00 mL em pH 1.",
-   "res": "<p><i>Origem: Caderno, questão 18.</i></p><p>$V_{PE}=25{,}00$ mL. PE: $E=1{,}387-0{,}0789\\,\\mathrm{pH}$.</p><p>Depois do PE o termo do pH é $-\\frac{8(0{,}0592)}{5}\\mathrm{pH}=-0{,}095\\,\\mathrm{pH}$.</p><p><b>Resposta:</b> (a) 0,740; 0,77; 1,387; 1,502; 1,51 V. (b) 1,308 e 1,407 V.</p>"
+   "res": "<p><i>Origem: Caderno, questão 18.</i></p><ol><li>1 $\\mathrm{MnO_4^-}$ : 5 $\\mathrm{Fe^{2+}}$. $n_{Fe}=5{,}000$ mmol, então $V_{PE}=25{,}00$ mL.</li><li><b>6,00 mL:</b> 0,240 mmol de permanganato oxida 1,200 de Fe, sobram 3,800: $E=0{,}77-0{,}0592\\log(3{,}8/1{,}2)$ $=0{,}740$ V.</li><li><b>12,50 mL:</b> metade do PE, $E=0{,}77$ V.</li><li><b>PE:</b> $E=(0{,}77+5\\times1{,}51)/6$ $-\\,\\dfrac{8(0{,}0592)}{6}\\,\\mathrm{pH}$, isto é, $E=1{,}387-0{,}0789\\,\\mathrm{pH}$. Em pH 0, 1,387 V.</li><li><b>30,00 mL:</b> 1,000 mmol de $\\mathrm{Mn^{2+}}$ e 0,200 de excesso: $E=1{,}51-0{,}01184\\log5$ $=1{,}502$ V.</li><li><b>50,00 mL:</b> razão 1, $E=1{,}51$ V.</li><li><b>(b) pH 1, PE:</b> $1{,}387-0{,}079=1{,}308$ V.</li><li><b>pH 1, 30,00 mL:</b> depois do PE o termo do pH é $\\frac{8(0{,}0592)}{5}=0{,}095$ V por unidade: $1{,}502-0{,}095=1{,}407$ V.</li></ol><p><b>Resposta:</b> (a) 0,740; 0,77; 1,387; 1,502; 1,51 V. (b) 1,308 e 1,407 V.</p>"
   },
   {
    "b": "sim",
@@ -1256,7 +1259,7 @@ const PROVA={
    "t": 4,
    "d": true,
    "s": "Para cada reação, balanceie, calcule $E^\\circ_{cel}$ e $\\log K_{eq}$ e diga se é viável: (a) Ce⁴⁺ (1,44) + Fe²⁺ (0,77); (b) Cr₂O₇²⁻ (1,33) + Fe²⁺; (c) Fe³⁺ + Sn²⁺ (0,15); (d) MnO₄⁻ (1,51) + H₂C₂O₄ ($-0{,}43$); (e) Fe³⁺ + I⁻ (0,54).",
-   "res": "<p><i>Origem: Caderno, questão 15.</i></p><p>$\\log K=nE^\\circ_{cel}/0{,}0592$, com $n$ total de elétrons: 1, 6, 2, 10 e 2.</p><p><b>Resposta:</b> (a) 0,67 V; 11,3. (b) 0,56; 56,8. (c) 0,62; 20,9. (d) 1,94; 327,7. (e) 0,23; 7,8 (no limite). Todas atendem aos critérios.</p>"
+   "res": "<p><i>Origem: Caderno, questão 15.</i></p><ol><li>Método: $E^\\circ_{cel}=E^\\circ_{oxidante}-E^\\circ_{redutor}$ e $\\log K=nE^\\circ_{cel}/0{,}0592$, com $n$ igual ao total de elétrons trocados.</li><li><b>(a)</b> $\\mathrm{Ce^{4+}+Fe^{2+}\\rightarrow Ce^{3+}+Fe^{3+}}$. $E=0{,}67$ V, $n=1$, $\\log K=11{,}3$.</li><li><b>(b)</b> $\\mathrm{Cr_2O_7^{2-}+6\\,Fe^{2+}+14\\,H^+}$ $\\mathrm{\\rightarrow2\\,Cr^{3+}+6\\,Fe^{3+}+7\\,H_2O}$. $E=0{,}56$ V, $n=6$, $\\log K=56{,}8$.</li><li><b>(c)</b> $\\mathrm{2\\,Fe^{3+}+Sn^{2+}\\rightarrow2\\,Fe^{2+}+Sn^{4+}}$. $E=0{,}62$ V, $n=2$, $\\log K=20{,}9$.</li><li><b>(d)</b> $\\mathrm{2\\,MnO_4^-+5\\,H_2C_2O_4+6\\,H^+}$ $\\mathrm{\\rightarrow2\\,Mn^{2+}+10\\,CO_2+8\\,H_2O}$. $E=1{,}94$ V, $n=10$, $\\log K=327{,}7$.</li><li><b>(e)</b> $\\mathrm{2\\,Fe^{3+}+2\\,I^-\\rightarrow2\\,Fe^{2+}+I_2}$. $E=0{,}23$ V, $n=2$, $\\log K=7{,}8$.</li><li>Todas têm $E^\\circ_{cel}$ positivo e $K$ alto; a (e) é a que está mais no limite.</li></ol><p><b>Resposta:</b> (a) 0,67 V; 11,3. (b) 0,56; 56,8. (c) 0,62; 20,9. (d) 1,94; 327,7. (e) 0,23; 7,8 (no limite). Todas são viáveis.</p>"
   },
   {
    "b": "sim",
@@ -1306,7 +1309,7 @@ const PROVA={
    "t": 5,
    "d": true,
    "s": "EDTA: $K_1=1{,}0\\times10^{-2}$; $K_2=2{,}2\\times10^{-3}$; $K_3=6{,}9\\times10^{-7}$; $K_4=5{,}5\\times10^{-11}$. (a) $\\alpha_4$ em pH 6, 8 e 10. (b) $K'_f$ de Ca²⁺ ($5{,}0\\times10^{10}$), Mg²⁺ ($4{,}9\\times10^{8}$) e Ba²⁺ ($5{,}8\\times10^{7}$) em pH 8 e 10. (c) Com $K'_f\\ge10^6$, quais se titulam em pH 8?",
-   "res": "<p><i>Origem: Caderno, questão 25.</i></p><p>$\\alpha_4=\\dfrac{K_1K_2K_3K_4}{h^4+K_1h^3+K_1K_2h^2+K_1K_2K_3h+K_1K_2K_3K_4}$, com $h=[\\mathrm{H^+}]$.</p><p>$K'_f=\\alpha_4K_f$.</p><p><b>Resposta:</b> α₄ = 2,2×10⁻⁵; 5,4×10⁻³; 0,35. pH 8: 2,7×10⁸, 2,6×10⁶, 3,1×10⁵; pH 10: 1,75×10¹⁰, 1,7×10⁸, 2,0×10⁷. Em pH 8: Ca e Mg.</p>"
+   "res": "<p><i>Origem: Caderno, questão 25.</i></p><ol><li>Chame $h=[\\mathrm{H^+}]$. A fração do EDTA na forma $Y^{4-}$ é $\\alpha_4=N/D$.</li><li>$N=K_1K_2K_3K_4$ $=8{,}35\\times10^{-22}$.</li><li>$D$ é a soma $h^4+K_1h^3+K_1K_2h^2$ $+\\,K_1K_2K_3h+N$.</li><li><b>(a)</b> pH 6: $D=3{,}72\\times10^{-17}$, $\\alpha_4=2{,}2\\times10^{-5}$.</li><li>pH 8: $D=1{,}55\\times10^{-19}$, $\\alpha_4=5{,}4\\times10^{-3}$.</li><li>pH 10: $D=2{,}35\\times10^{-21}$, $\\alpha_4=0{,}35$.</li><li><b>(b)</b> $K'_f=\\alpha_4K_f$. Em pH 8: Ca $2{,}7\\times10^{8}$; Mg $2{,}6\\times10^{6}$; Ba $3{,}1\\times10^{5}$.</li><li>Em pH 10: Ca $1{,}75\\times10^{10}$; Mg $1{,}7\\times10^{8}$; Ba $2{,}0\\times10^{7}$.</li><li><b>(c)</b> Em pH 8 atingem $K'_f\\ge10^6$ o Ca e o Mg; o Ba não.</li></ol><p><b>Resposta:</b> α₄ = 2,2×10⁻⁵; 5,4×10⁻³; 0,35. pH 8: 2,7×10⁸, 2,6×10⁶, 3,1×10⁵; pH 10: 1,75×10¹⁰, 1,7×10⁸, 2,0×10⁷. Em pH 8: Ca e Mg.</p>"
   },
   {
    "b": "sim",
@@ -1328,7 +1331,7 @@ const PROVA={
    "t": 5,
    "d": true,
    "s": "Titulam-se 25,00 mL de Ca²⁺ 0,02000 mol/L com EDTA 0,01000 mol/L em pH 10 ($K_f=5{,}0\\times10^{10}$; $\\alpha_4=0{,}35$). Calcule $V_{PE}$, pCa em 0; 20,00; 50,00 e 60,00 mL e o salto entre 99,9% e 100,1%.",
-   "res": "<p><i>Origem: Caderno, questão 26.</i></p><p>$K'_f=1{,}75\\times10^{10}$; $V_{PE}=50{,}00$ mL.</p><p>PE: $x=\\sqrt{6{,}67\\times10^{-3}/K'_f}$.</p><p><b>Resposta:</b> 1,70; 2,18; 6,21; 9,54; salto de 5,18 a 7,24.</p>"
+   "res": "<p><i>Origem: Caderno, questão 26.</i></p><ol><li>$K'_f=0{,}35\\times5{,}0\\times10^{10}$ $=1{,}75\\times10^{10}$.</li><li>$n_{Ca}=25{,}00\\times0{,}02000$ $=0{,}5000$ mmol, então $V_{PE}=50{,}00$ mL.</li><li><b>0 mL:</b> pCa $=-\\log0{,}02000$ $=1{,}70$.</li><li><b>20,00 mL:</b> $[Ca^{2+}]=0{,}3000/45{,}00$, pCa $=2{,}18$.</li><li><b>50,00 mL (PE):</b> $[CaY]=0{,}5000/75{,}00$ $=6{,}67\\times10^{-3}$.</li><li>$[Ca^{2+}]=\\sqrt{[CaY]/K'_f}$ $=6{,}17\\times10^{-7}$, pCa $=6{,}21$.</li><li><b>60,00 mL:</b> $[Ca^{2+}]=\\dfrac{n_{CaY}}{K'_f\\,n_{EDTA}}$, com 0,5000 mmol de CaY e 0,1000 de excesso.</li><li>$[Ca^{2+}]=2{,}86\\times10^{-10}$, pCa $=9{,}54$.</li><li><b>99,9% (49,95 mL):</b> sobra 0,0005 mmol em 74,95 mL, pCa $=5{,}18$.</li><li><b>100,1% (50,05 mL):</b> $n_{CaY}/n_{EDTA}=1000$, $[Ca^{2+}]=1000/K'_f$, pCa $=7{,}24$.</li></ol><p><b>Resposta:</b> 1,70; 2,18; 6,21; 9,54; salto de 5,18 a 7,24.</p>"
   },
   {
    "b": "sim",
@@ -1342,7 +1345,7 @@ const PROVA={
     "$2{,}6\\times10^{6}$"
    ],
    "k": "A",
-   "res": "$K'_f=\\alpha_4K_f=0{,}35\\times4{,}9\\times10^{8}=1{,}7\\times10^{8}$."
+   "res": "$K'_f=\\alpha_4K_f$ $=0{,}35\\times4{,}9\\times10^{8}=1{,}7\\times10^{8}$."
   },
   {
    "b": "sim",
@@ -1350,7 +1353,7 @@ const PROVA={
    "t": 6,
    "d": true,
    "s": "Uma alíquota de 25,00 mL de solução alcalina foi titulada com HCl 0,1000 mol/L pelo método acoplado: $V_{ph}=12{,}40$ mL e, a seguir, $V_{am}=18{,}30$ mL. Identifique a composição e calcule cada espécie em mol/L e g/L (Na₂CO₃ 105,99; NaHCO₃ 84,01 g/mol).",
-   "res": "<p><i>Origem: Caderno, questão 2.</i></p><p>$V_{ph}\\lt V_{am}$: Na₂CO₃ + NaHCO₃.</p><p>Carbonato: 1,240 mmol, 0,0496 mol/L. Bicarbonato: $1{,}830-1{,}240=0{,}590$ mmol, 0,0236 mol/L.</p><p><b>Resposta:</b> Na₂CO₃ 0,0496 mol/L (5,26 g/L) e NaHCO₃ 0,0236 mol/L (1,98 g/L).</p>"
+   "res": "<p><i>Origem: Caderno, questão 2.</i></p><ol><li>No método acoplado, $V_{am}$ é o volume gasto depois da fenolftaleína, na mesma alíquota.</li><li>Como $V_{ph}\\lt V_{am}$ (12,40 e 18,30), a mistura é $\\mathrm{Na_2CO_3+NaHCO_3}$.</li><li>Até a fenolftaleína: $\\mathrm{CO_3^{2-}+H^+\\rightarrow HCO_3^-}$. Então $n_{CO_3}=12{,}40\\times0{,}1000$ $=1{,}240$ mmol.</li><li>Na segunda etapa reagem o bicarbonato formado (1,240 mmol) e o original.</li><li>$n_{HCO_3}=1{,}830-1{,}240$ $=0{,}590$ mmol.</li><li>Concentrações: $1{,}240/25{,}00=0{,}0496$ mol/L e $0{,}590/25{,}00=0{,}0236$ mol/L.</li><li>Em g/L: $0{,}0496\\times105{,}99=5{,}26$ e $0{,}0236\\times84{,}01=1{,}98$.</li></ol><p><b>Resposta:</b> Na₂CO₃ 0,0496 mol/L (5,26 g/L) e NaHCO₃ 0,0236 mol/L (1,98 g/L).</p>"
   },
   {
    "b": "sim",
@@ -1386,7 +1389,7 @@ const PROVA={
    "t": 6,
    "d": true,
    "s": "Método desacoplado, alíquotas de 20,00 mL, HCl 0,1000 mol/L. Solução I: $V_{ph}=8{,}20$ e $V_{am}=26{,}40$ mL. Solução II: $V_{ph}=20{,}10$ e $V_{am}=30{,}20$ mL. Identifique cada composição e calcule as concentrações.",
-   "res": "<p><i>Origem: Caderno, questão 3.</i></p><p>I: $V_{ph}\\lt\\frac12V_{am}$: carbonato (0,820 mmol) e bicarbonato ($2{,}640-1{,}640=1{,}000$ mmol).</p><p>II: $V_{ph}\\gt\\frac12V_{am}$: carbonato ($3{,}020-2{,}010=1{,}010$ mmol) e NaOH ($4{,}020-3{,}020=1{,}000$ mmol).</p><p><b>Resposta:</b> I: Na₂CO₃ 0,0410 e NaHCO₃ 0,0500 mol/L. II: Na₂CO₃ 0,0505 e NaOH 0,0500 mol/L.</p>"
+   "res": "<p><i>Origem: Caderno, questão 3.</i></p><ol><li>No desacoplado, $V_{ph}$ e $V_{am}$ vêm de alíquotas separadas, e $V_{am}$ é o volume total. Compara-se $V_{ph}$ com $\\frac12V_{am}$.</li><li><b>Solução I:</b> 8,20 é menor que 13,20, então há carbonato e bicarbonato.</li><li>A fenolftaleína vê metade do carbonato: $n_{CO_3}=0{,}820$ mmol.</li><li>O alaranjado vê $2n_{CO_3}+n_{HCO_3}=2{,}640$, logo $n_{HCO_3}=2{,}640-1{,}640$ $=1{,}000$ mmol.</li><li>Dividindo por 20,00 mL: $\\mathrm{Na_2CO_3}$ 0,0410 e $\\mathrm{NaHCO_3}$ 0,0500 mol/L.</li><li><b>Solução II:</b> 20,10 é maior que 15,10, então há NaOH e carbonato.</li><li>$V_{ph}$: $n_{OH}+n_{CO_3}=2{,}010$. $V_{am}$: $n_{OH}+2n_{CO_3}=3{,}020$.</li><li>Subtraindo: $n_{CO_3}=1{,}010$ mmol e $n_{OH}=2{,}010-1{,}010$ $=1{,}000$ mmol.</li><li>Dividindo por 20,00 mL: $\\mathrm{Na_2CO_3}$ 0,0505 e NaOH 0,0500 mol/L.</li></ol><p><b>Resposta:</b> I: Na₂CO₃ 0,0410 e NaHCO₃ 0,0500 mol/L. II: Na₂CO₃ 0,0505 e NaOH 0,0500 mol/L.</p>"
   },
   {
    "b": "sim",
@@ -1408,7 +1411,7 @@ const PROVA={
    "t": 6,
    "d": true,
    "s": "Identifique a composição (volumes de HCl em mL). Acoplado: (i) $V_{ph}=15{,}20$, $V_{am}=0$; (ii) 10,00 e 10,00; (iii) 0 e 15,20; (iv) 12,00 e 5,00. Desacoplado: (v) 10,00 e 20,00; (vi) 12,00 e 12,00; (vii) 6,00 e 20,00. Por que NaOH + NaHCO₃ não aparece?",
-   "res": "<p><i>Origem: Caderno, questão 4.</i></p><p>No acoplado compara-se $V_{ph}$ com $V_{am}$; no desacoplado, com $\\frac12V_{am}$.</p><p>$\\mathrm{OH^-+HCO_3^-\\rightarrow CO_3^{2-}+H_2O}$: as duas espécies não coexistem.</p><p><b>Resposta:</b> (i) NaOH; (ii) Na₂CO₃; (iii) NaHCO₃; (iv) NaOH + Na₂CO₃; (v) Na₂CO₃; (vi) NaOH; (vii) Na₂CO₃ + NaHCO₃.</p>"
+   "res": "<p><i>Origem: Caderno, questão 4.</i></p><ol><li><b>Acoplado</b> ($V_{am}$ é só o volume da segunda etapa). NaOH gasta ácido só na primeira; $\\mathrm{Na_2CO_3}$ gasta igual nas duas; $\\mathrm{NaHCO_3}$ só na segunda.</li><li>(i) só na primeira: NaOH. (ii) volumes iguais: $\\mathrm{Na_2CO_3}$. (iii) só na segunda: $\\mathrm{NaHCO_3}$.</li><li>(iv) $V_{ph}\\gt V_{am}$, os dois diferentes de zero: NaOH + $\\mathrm{Na_2CO_3}$.</li><li><b>Desacoplado</b> ($V_{am}$ é o total): compare $V_{ph}$ com $\\frac12V_{am}$.</li><li>(v) 10,00 é a metade de 20,00: $\\mathrm{Na_2CO_3}$. (vi) $V_{ph}=V_{am}$: NaOH.</li><li>(vii) 6,00 é menor que 10,00: $\\mathrm{Na_2CO_3+NaHCO_3}$.</li><li>NaOH e $\\mathrm{NaHCO_3}$ não coexistem porque reagem: $\\mathrm{OH^-+HCO_3^-}$ $\\mathrm{\\rightarrow CO_3^{2-}+H_2O}$.</li></ol><p><b>Resposta:</b> (i) NaOH; (ii) Na₂CO₃; (iii) NaHCO₃; (iv) NaOH + Na₂CO₃; (v) Na₂CO₃; (vi) NaOH; (vii) Na₂CO₃ + NaHCO₃.</p>"
   },
   {
    "b": "sim",
@@ -1416,7 +1419,7 @@ const PROVA={
    "t": 7,
    "d": true,
    "s": "Um ácido triprótico H₃A tem p$K_{a1}=2{,}20$, p$K_{a2}=7{,}00$ e p$K_{a3}=11{,}50$. Titulam-se 40,00 mL de H₃A 0,0500 mol/L com NaOH 0,1000 mol/L. (a) Quantos PE aparecem? (b) Calcule os volumes de NaOH. (c) Calcule o pH em cada PE. (d) Escolha os indicadores entre alaranjado de metila (3,1 a 4,4), vermelho de metila (4,4 a 6,2) e fenolftaleína (8,3 a 10,0).",
-   "res": "<p><i>Origem: Caderno, questão 1.</i></p><p>(a) $K_{a1}$ e $K_{a2}$ são maiores que $10^{-8}$; $K_{a3}$ não. $K_{a1}/K_{a2}=10^{4{,}8}\\ge10^4$: dois saltos.</p><p>(b) $n=2{,}000$ mmol: 20,00 e 40,00 mL.</p><p>(c) $(2{,}20+7{,}00)/2=4{,}60$; $(7{,}00+11{,}50)/2=9{,}25$.</p><p>(d) PE1: vermelho de metila. PE2: fenolftaleína.</p><p><b>Resposta:</b> 2 PE; 20,00 e 40,00 mL; pH 4,60 e 9,25.</p>"
+   "res": "<p><i>Origem: Caderno, questão 1.</i></p><ol><li><b>(a)</b> Um próton só dá salto visível se $K_a\\gt10^{-8}$. Passam $K_{a1}=10^{-2{,}20}$ e $K_{a2}=10^{-7{,}00}$; $K_{a3}=10^{-11{,}50}$ não.</li><li>Para separar os dois primeiros saltos: $K_{a1}/K_{a2}=10^{4{,}80}$, maior que $10^4$. Portanto há 2 PE.</li><li><b>(b)</b> $n_{H_3A}=40{,}00\\times0{,}0500$ $=2{,}000$ mmol.</li><li>Cada próton gasta 2,000 mmol de NaOH, ou 20,00 mL. PE1 em 20,00 mL e PE2 em 40,00 mL.</li><li><b>(c)</b> No PE1 há o anfótero $\\mathrm{H_2A^-}$: pH $=(2{,}20+7{,}00)/2$ $=4{,}60$.</li><li>No PE2 há o anfótero $\\mathrm{HA^{2-}}$: pH $=(7{,}00+11{,}50)/2$ $=9{,}25$.</li><li><b>(d)</b> A faixa de viragem deve conter o pH do PE: vermelho de metila (4,4 a 6,2) no PE1 e fenolftaleína (8,3 a 10,0) no PE2.</li></ol><p><b>Resposta:</b> 2 PE; 20,00 e 40,00 mL; pH 4,60 e 9,25.</p>"
   },
   {
    "b": "sim",
@@ -1466,7 +1469,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "Padroniza-se KMnO₄ com 0,2010 g de Na₂C₂O₄ (134,00), gastando 30,15 mL; o branco gasta 0,10 mL. (a) Concentração. (b) Erro relativo se o branco for ignorado. (c) Por que aquecer e por que o ponto final vem depois do PE?",
-   "res": "<p><i>Origem: Caderno, questão 22.</i></p><p>(a) $n_{MnO_4^-}=\\frac25(1{,}500)=0{,}6000$ mmol em 30,05 mL.</p><p>(c) Reação lenta no início (autocatálise pelo Mn²⁺); a cor rosa exige excesso.</p><p><b>Resposta:</b> 0,01997 mol/L; erro de −0,33%.</p>"
+   "res": "<p><i>Origem: Caderno, questão 22.</i></p><ol><li>Reação: 2 $\\mathrm{MnO_4^-}$ oxidam 5 $\\mathrm{C_2O_4^{2-}}$.</li><li>$n_{oxalato}=201{,}0/134{,}00=1{,}500$ mmol.</li><li>$n_{MnO_4}=\\frac25\\times1{,}500=0{,}6000$ mmol.</li><li><b>(a)</b> Volume corrigido: $30{,}15-0{,}10=30{,}05$ mL. $c=0{,}6000/30{,}05$ $=0{,}01997$ mol/L.</li><li><b>(b)</b> Sem o branco: $0{,}6000/30{,}15=0{,}01990$ mol/L. Erro: $(0{,}01990-0{,}01997)/0{,}01997$ $=-0{,}33\\%$.</li><li><b>(c)</b> A reação é lenta no início e o calor a acelera; depois o $\\mathrm{Mn^{2+}}$ formado a catalisa.</li><li>O ponto final vem depois do PE porque a cor rosa só aparece com um pequeno excesso de permanganato.</li></ol><p><b>Resposta:</b> 0,01997 mol/L; erro de −0,33%.</p>"
   },
   {
    "b": "sim",
@@ -1488,7 +1491,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "0,1500 g de KIO₃ (214,00), com excesso de KI em meio ácido, liberam iodo que consome 28,35 mL de Na₂S₂O₃. Calcule a concentração do tiossulfato.",
-   "res": "<p><i>Origem: Caderno, questão 32.</i></p><p>1 IO₃⁻ : 3 I₂ : 6 S₂O₃²⁻. $n=6\\times0{,}7009=4{,}206$ mmol.</p><p><b>Resposta:</b> 0,1483 mol/L.</p>"
+   "res": "<p><i>Origem: Caderno, questão 32.</i></p><ol><li>Liberação do iodo: $\\mathrm{IO_3^-+5\\,I^-+6\\,H^+}$ $\\mathrm{\\rightarrow3\\,I_2+3\\,H_2O}$.</li><li>Titulação: $\\mathrm{I_2+2\\,S_2O_3^{2-}}$ $\\mathrm{\\rightarrow2\\,I^-+S_4O_6^{2-}}$.</li><li>Relação: 1 $\\mathrm{IO_3^-}$ : 3 $\\mathrm{I_2}$ : 6 $\\mathrm{S_2O_3^{2-}}$.</li><li>$n_{KIO_3}=150{,}0/214{,}00=0{,}7009$ mmol.</li><li>$n_{tios}=6\\times0{,}7009=4{,}206$ mmol.</li><li>$c=4{,}206/28{,}35=0{,}1483$ mol/L.</li></ol><p><b>Resposta:</b> 0,1483 mol/L.</p>"
   },
   {
    "b": "sim",
@@ -1496,7 +1499,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "0,5000 g de minério, com ferro reduzido a Fe²⁺, em meio com H₃PO₄ e difenilamina sulfonato, consomem 28,40 mL de K₂Cr₂O₇ 0,01700 mol/L. (a) % Fe (55,845). (b) Papel do H₃PO₄. (c) Por que o dicromato é padrão primário?",
-   "res": "<p><i>Origem: Caderno, questão 20.</i></p><p>(a) $n_{Fe}=6\\times0{,}4828=2{,}897$ mmol, 161,8 mg.</p><p>(b) Complexa o Fe³⁺, baixa o potencial do par (cerca de 0,51 V) e remove a cor amarela.</p><p>(c) Alta pureza, estável, não higroscópico, solução estável.</p><p><b>Resposta:</b> 32,35% de Fe.</p>"
+   "res": "<p><i>Origem: Caderno, questão 20.</i></p><ol><li><b>(a)</b> $\\mathrm{Cr_2O_7^{2-}}$ recebe 6 elétrons: 1 mol oxida 6 mol de $\\mathrm{Fe^{2+}}$.</li><li>$n_{dicromato}=28{,}40\\times0{,}01700$ $=0{,}4828$ mmol.</li><li>$n_{Fe}=6\\times0{,}4828=2{,}897$ mmol.</li><li>Massa: $2{,}897\\times55{,}845=161{,}8$ mg. Teor: $161{,}8/500{,}0=32{,}35\\%$.</li><li><b>(b)</b> O $\\mathrm{H_3PO_4}$ complexa o $\\mathrm{Fe^{3+}}$: baixa o potencial do par (cerca de 0,51 V), alarga o salto para a viragem do indicador e remove a cor amarela.</li><li><b>(c)</b> É de alta pureza, estável, não higroscópico e dá solução estável.</li></ol><p><b>Resposta:</b> 32,35% de Fe.</p>"
   },
   {
    "b": "sim",
@@ -1504,7 +1507,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "0,5000 g de liga: o Cu²⁺ é tratado com excesso de KI e o I₂ liberado consome 22,10 mL de S₂O₃²⁻ 0,1050 mol/L. Mostre a relação Cu²⁺ : S₂O₃²⁻ e calcule % Cu (63,55).",
-   "res": "<p><i>Origem: Caderno, questão 23.</i></p><p>$\\mathrm{2\\,Cu^{2+}+4\\,I^-\\rightarrow2\\,CuI+I_2}$ e $\\mathrm{I_2+2\\,S_2O_3^{2-}\\rightarrow2\\,I^-+S_4O_6^{2-}}$.</p><p><b>Resposta:</b> 1:1; 29,49% de Cu.</p>"
+   "res": "<p><i>Origem: Caderno, questão 23.</i></p><ol><li>O cobre oxida o iodeto: $\\mathrm{2\\,Cu^{2+}+4\\,I^-\\rightarrow2\\,CuI+I_2}$.</li><li>O iodo é titulado: $\\mathrm{I_2+2\\,S_2O_3^{2-}}$ $\\mathrm{\\rightarrow2\\,I^-+S_4O_6^{2-}}$.</li><li>Logo 2 $\\mathrm{Cu^{2+}}$ : 1 $\\mathrm{I_2}$ : 2 $\\mathrm{S_2O_3^{2-}}$, ou seja, 1:1.</li><li>$n_{Cu}=22{,}10\\times0{,}1050=2{,}321$ mmol.</li><li>Massa: $2{,}321\\times63{,}55=147{,}5$ mg. Teor: $147{,}5/500{,}0=29{,}49\\%$.</li></ol><p><b>Resposta:</b> 1:1; 29,49% de Cu.</p>"
   },
   {
    "b": "sim",
@@ -1512,7 +1515,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "Dissolvem-se 0,7355 g de K₂Cr₂O₇ (294,18) em 250,00 mL. Com essa solução, 25,00 mL de Fe²⁺ consomem 22,40 mL. Calcule as duas concentrações. Sem H₃PO₄, a difenilamina sulfonato serviria?",
-   "res": "<p><i>Origem: Caderno, questão 33.</i></p><p>Dicromato: 0,01000 mol/L; $n_{Fe}=6\\times0{,}2240=1{,}344$ mmol.</p><p>Sem H₃PO₄ o salto começa em 0,95 V, acima da viragem (0,81 a 0,87 V).</p><p><b>Resposta:</b> 0,01000 e 0,05376 mol/L; não serviria.</p>"
+   "res": "<p><i>Origem: Caderno, questão 33.</i></p><ol><li>$n_{dicromato}=735{,}5/294{,}18=2{,}500$ mmol em 250,00 mL: $c=0{,}01000$ mol/L.</li><li>Gasto na titulação: $22{,}40\\times0{,}01000=0{,}2240$ mmol.</li><li>$n_{Fe}=6\\times0{,}2240=1{,}344$ mmol.</li><li>$[Fe^{2+}]=1{,}344/25{,}00=0{,}05376$ mol/L.</li><li>Sem $\\mathrm{H_3PO_4}$ o salto começa em $0{,}77+0{,}18=0{,}95$ V.</li><li>A difenilamina sulfonato vira entre 0,81 e 0,87 V, antes do salto: não serviria.</li></ol><p><b>Resposta:</b> 0,01000 e 0,05376 mol/L; não serviria.</p>"
   },
   {
    "b": "sim",
@@ -1534,7 +1537,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "0,4500 g de pó de comprimidos de FeSO₄·7H₂O (278,01), em H₂SO₄ diluído, consomem 25,40 mL de Ce⁴⁺ 0,0500 mol/L. Calcule o teor do sal e de Fe (55,845). Por que $E^\\circ$ do cério muda entre H₂SO₄ e HClO₄?",
-   "res": "<p><i>Origem: Caderno, questão 21.</i></p><p>1:1: 1,270 mmol.</p><p>O sulfato complexa e estabiliza o Ce⁴⁺ (1,44 V); o perclorato quase não complexa (1,70 V).</p><p><b>Resposta:</b> 78,46% de FeSO₄·7H₂O e 15,76% de Fe.</p>"
+   "res": "<p><i>Origem: Caderno, questão 21.</i></p><ol><li>Reação 1:1: $\\mathrm{Ce^{4+}+Fe^{2+}\\rightarrow Ce^{3+}+Fe^{3+}}$.</li><li>$n_{Fe}=25{,}40\\times0{,}0500=1{,}270$ mmol.</li><li>Como sal: $1{,}270\\times278{,}01=353{,}1$ mg, ou $78{,}46\\%$ de 450,0 mg.</li><li>Como ferro: $1{,}270\\times55{,}845=70{,}92$ mg, ou $15{,}76\\%$.</li><li>O potencial muda porque o sulfato complexa e estabiliza o $\\mathrm{Ce^{4+}}$ (1,44 V); o perclorato quase não complexa (1,70 V).</li></ol><p><b>Resposta:</b> 78,46% de FeSO₄·7H₂O e 15,76% de Fe.</p>"
   },
   {
    "b": "sim",
@@ -1542,7 +1545,7 @@ const PROVA={
    "t": 8,
    "d": true,
    "s": "DQO: 20,00 mL de amostra são refluxados com 10,00 mL de K₂Cr₂O₇ 0,04167 mol/L. A sobra consome 18,20 mL de Fe²⁺ 0,1000 mol/L; o branco consome 25,00 mL. Com 1 Cr₂O₇²⁻ equivalente a 1,5 O₂, calcule a DQO em mg/L.",
-   "res": "<p><i>Origem: Caderno, questão 24.</i></p><p>$\\Delta n_{Fe}=0{,}680$ mmol; dicromato consumido $=0{,}1133$ mmol; $O_2=0{,}1700$ mmol $=5{,}44$ mg.</p><p><b>Resposta:</b> 272,0 mg O₂/L.</p>"
+   "res": "<p><i>Origem: Caderno, questão 24.</i></p><ol><li>Titulação de retorno: o $\\mathrm{Fe^{2+}}$ mede o dicromato que sobrou. O branco mede o dicromato inicial.</li><li>A diferença corresponde ao consumido: $25{,}00-18{,}20=6{,}80$ mL.</li><li>$\\Delta n_{Fe}=6{,}80\\times0{,}1000=0{,}680$ mmol.</li><li>Dicromato consumido: $0{,}680/6=0{,}1133$ mmol.</li><li>Oxigênio equivalente: $1{,}5\\times0{,}1133=0{,}1700$ mmol, ou $0{,}1700\\times32{,}00=5{,}44$ mg.</li><li>DQO: $5{,}44$ mg em 0,02000 L $=272{,}0$ mg $\\mathrm{O_2}$/L.</li></ol><p><b>Resposta:</b> 272,0 mg O₂/L.</p>"
   },
   {
    "b": "sim",
@@ -1564,7 +1567,7 @@ const PROVA={
    "t": 9,
    "d": true,
    "s": "1,000 g de amostra com Al recebe 50,00 mL de EDTA 0,05000 mol/L. O excesso consome 18,20 mL de Zn²⁺ 0,02500 mol/L. Calcule % Al (26,98) e explique o retorno.",
-   "res": "<p><i>Origem: Caderno, questão 29.</i></p><p>$n_{Al}=2{,}500-0{,}455=2{,}045$ mmol.</p><p>O Al³⁺ reage devagar, hidrolisa e bloqueia o indicador.</p><p><b>Resposta:</b> 5,52% de Al.</p>"
+   "res": "<p><i>Origem: Caderno, questão 29.</i></p><ol><li>EDTA adicionado: $50{,}00\\times0{,}05000$ $=2{,}500$ mmol.</li><li>EDTA em excesso: $18{,}20\\times0{,}02500$ $=0{,}455$ mmol de $\\mathrm{Zn^{2+}}$ (1:1).</li><li>$n_{Al}=2{,}500-0{,}455=2{,}045$ mmol.</li><li>Massa: $2{,}045\\times26{,}98=55{,}17$ mg. Teor: $55{,}17/1000=5{,}52\\%$.</li><li>Usa-se retorno porque o $\\mathrm{Al^{3+}}$ reage devagar com o EDTA, hidrolisa e bloqueia o indicador.</li></ol><p><b>Resposta:</b> 5,52% de Al.</p>"
   },
   {
    "b": "sim",
@@ -1600,7 +1603,7 @@ const PROVA={
    "t": 9,
    "d": true,
    "s": "25,00 mL de Hg²⁺ recebem excesso de Mg-EDTA; o Mg²⁺ liberado consome 18,40 mL de EDTA 0,0100 mol/L. Calcule a concentração em mol/L e g/L (200,59) e a condição sobre as constantes.",
-   "res": "<p><i>Origem: Caderno, questão 30.</i></p><p>1:1: 0,1840 mmol.</p><p>É preciso $K_f$(Hg-EDTA) maior que $K_f$(Mg-EDTA).</p><p><b>Resposta:</b> 7,36×10⁻³ mol/L; 1,476 g/L.</p>"
+   "res": "<p><i>Origem: Caderno, questão 30.</i></p><ol><li>Deslocamento: $\\mathrm{Hg^{2+}+MgY^{2-}}$ $\\mathrm{\\rightarrow HgY^{2-}+Mg^{2+}}$.</li><li>Cada $\\mathrm{Hg^{2+}}$ libera um $\\mathrm{Mg^{2+}}$, que gasta um EDTA.</li><li>$n_{Hg}=18{,}40\\times0{,}0100=0{,}1840$ mmol.</li><li>$c=0{,}1840/25{,}00=7{,}36\\times10^{-3}$ mol/L.</li><li>Em g/L: $7{,}36\\times10^{-3}\\times200{,}59=1{,}476$.</li><li>Condição: $K_f$(Hg-EDTA) maior que $K_f$(Mg-EDTA), para o deslocamento ser completo.</li></ol><p><b>Resposta:</b> 7,36×10⁻³ mol/L; 1,476 g/L.</p>"
   },
   {
    "b": "sim",
@@ -1622,7 +1625,7 @@ const PROVA={
    "t": 9,
    "d": true,
    "s": "100,0 mL de água em pH 10 com NET consomem 12,45 mL de EDTA 0,01000 mol/L. (a) Dureza em mg/L de CaCO₃ (100,09). (b) Com Zn²⁺ e Cu²⁺ presentes, como evitar a interferência e por que em meio básico?",
-   "res": "<p><i>Origem: Caderno, questão 31.</i></p><p>(a) 0,1245 mmol em 0,1000 L.</p><p>(b) Mascarar com CN⁻; em meio ácido forma-se HCN, tóxico.</p><p><b>Resposta:</b> 124,6 mg/L.</p>"
+   "res": "<p><i>Origem: Caderno, questão 31.</i></p><ol><li><b>(a)</b> O EDTA reage 1:1 com Ca e Mg: $n=12{,}45\\times0{,}01000$ $=0{,}1245$ mmol.</li><li>Expresso como $\\mathrm{CaCO_3}$: $0{,}1245\\times100{,}09=12{,}46$ mg.</li><li>Dureza: $12{,}46$ mg em 0,1000 L $=124{,}6$ mg/L.</li><li><b>(b)</b> Adiciona-se $\\mathrm{CN^-}$, que mascara $\\mathrm{Zn^{2+}}$ e $\\mathrm{Cu^{2+}}$ em complexos estáveis.</li><li>O meio deve ser básico porque em meio ácido o cianeto vira HCN, gás tóxico.</li></ol><p><b>Resposta:</b> 124,6 mg/L.</p>"
   },
   {
    "b": "sim",
@@ -1630,7 +1633,7 @@ const PROVA={
    "t": 9,
    "d": true,
    "s": "O NET tem p$K_a$ 6,3 e 11,6 (H₂Ind⁻ vermelho, HInd²⁻ azul, Ind³⁻ laranja); os complexos metálicos são vermelhos. (a) Cor do indicador livre em pH 5, 9 e 12 e faixa útil. (b) Com $K'_f$(Ca-NET) $=2{,}50\\times10^{5}$ e $K'_f$(Ca-EDTA) $=1{,}75\\times10^{10}$, calcule a razão e o pCa da transição. (c) Cai no salto de 5,18 a 7,24?",
-   "res": "<p><i>Origem: Caderno, questão 28.</i></p><p>A viragem é em pCa $=\\log K'_f$(Ca-NET).</p><p><b>Resposta:</b> vermelho, azul, laranja; faixa cerca de 7 a 11; razão 7,0×10⁴; pCa 5,40; sim, perto do limite inferior.</p>"
+   "res": "<p><i>Origem: Caderno, questão 28.</i></p><ol><li><b>(a)</b> Abaixo de p$K_a$ 6,3 predomina $\\mathrm{H_2Ind^-}$; entre 6,3 e 11,6, $\\mathrm{HInd^{2-}}$; acima, $\\mathrm{Ind^{3-}}$.</li><li>Cores: pH 5 vermelho, pH 9 azul, pH 12 laranja.</li><li>Como o complexo é vermelho, a viragem vermelho para azul só se vê onde o indicador livre é azul: cerca de pH 7 a 11.</li><li><b>(b)</b> Razão: $1{,}75\\times10^{10}/2{,}50\\times10^{5}$ $=7{,}0\\times10^{4}$. O EDTA desloca o indicador com folga.</li><li>A transição ocorre com metade do indicador complexado: pCa $=\\log K'_f$(Ca-NET) $=5{,}40$.</li><li><b>(c)</b> 5,40 está entre 5,18 e 7,24: cai no salto, perto do limite inferior.</li></ol><p><b>Resposta:</b> vermelho, azul, laranja; faixa cerca de 7 a 11; razão 7,0×10⁴; pCa 5,40; sim, perto do limite inferior.</p>"
   },
   {
    "b": "sim",
@@ -1638,7 +1641,7 @@ const PROVA={
    "t": 10,
    "d": true,
    "s": "Mohr: 50,00 mL de NaCl 0,0500 mol/L com AgNO₃ 0,0500 mol/L ($K_{ps}$: AgCl $1{,}8\\times10^{-10}$; Ag₂CrO₄ $1{,}2\\times10^{-12}$). (a) Que $[\\mathrm{CrO_4^{2-}}]$ faz o precipitado vermelho surgir no PE? (b) Com cromato $2{,}5\\times10^{-3}$ mol/L ($V\\approx100$ mL), qual o erro de titulação? (c) Justifique a faixa de pH 6,5 a 10,5.",
-   "res": "<p><i>Origem: Caderno, questão 9.</i></p><p>(a) $[\\mathrm{Ag^+}]_{PE}^2=1{,}8\\times10^{-10}$; $[\\mathrm{CrO_4^{2-}}]=6{,}7\\times10^{-3}$.</p><p>(b) $[\\mathrm{Ag^+}]=2{,}19\\times10^{-5}$ e $[\\mathrm{Cl^-}]=8{,}2\\times10^{-6}$; excesso $=1{,}37\\times10^{-3}$ mmol $=0{,}027$ mL.</p><p>(c) Abaixo, o cromato vira dicromato; acima, a prata precipita como óxido.</p><p><b>Resposta:</b> 6,7×10⁻³ mol/L; erro de +0,027 mL (+0,055%).</p>"
+   "res": "<p><i>Origem: Caderno, questão 9.</i></p><ol><li><b>(a)</b> No PE: $[Ag^+]^2=K_{ps}(AgCl)$ $=1{,}8\\times10^{-10}$.</li><li>O $\\mathrm{Ag_2CrO_4}$ começa a precipitar quando $[Ag^+]^2[CrO_4^{2-}]=1{,}2\\times10^{-12}$.</li><li>$[CrO_4^{2-}]=1{,}2\\times10^{-12}/1{,}8\\times10^{-10}$ $=6{,}7\\times10^{-3}$ mol/L.</li><li><b>(b)</b> Com menos cromato, é preciso mais prata: $[Ag^+]=\\sqrt{1{,}2\\times10^{-12}/2{,}5\\times10^{-3}}$ $=2{,}19\\times10^{-5}$.</li><li>Cloreto nesse ponto: $[Cl^-]=1{,}8\\times10^{-10}/[Ag^+]$ $=8{,}2\\times10^{-6}$.</li><li>Prata em excesso: a diferença, $1{,}37\\times10^{-5}$ mol/L, vezes 100 mL dá $1{,}37\\times10^{-3}$ mmol.</li><li>Em volume: dividir por 0,0500 mol/L dá 0,027 mL, que sobre 50,00 mL é $+0{,}055\\%$.</li><li><b>(c)</b> Abaixo de pH 6,5 o cromato vira dicromato e o ponto final atrasa; acima de 10,5 a prata precipita como óxido.</li></ol><p><b>Resposta:</b> 6,7×10⁻³ mol/L; erro de +0,027 mL (+0,055%).</p>"
   },
   {
    "b": "sim",
@@ -1660,7 +1663,7 @@ const PROVA={
    "t": 10,
    "d": true,
    "s": "Calcule a constante de $\\mathrm{AgX(s)+SCN^-\\rightleftharpoons AgSCN(s)+X^-}$ para Cl⁻, Br⁻ e I⁻ ($K_{ps}$: $1{,}8\\times10^{-10}$; $3{,}9\\times10^{-13}$; $8{,}3\\times10^{-17}$; AgSCN $7{,}1\\times10^{-13}$). Qual haleto exige filtração ou nitrobenzeno e que erro ocorre sem isso?",
-   "res": "<p><i>Origem: Caderno, questão 13.</i></p><p>$K=K_{ps}(\\mathrm{AgX})/K_{ps}(\\mathrm{AgSCN})$.</p><p><b>Resposta:</b> 2,5×10² (Cl⁻); 0,55 (Br⁻); 1,2×10⁻⁴ (I⁻). Só o cloreto exige cuidado; erro negativo.</p>"
+   "res": "<p><i>Origem: Caderno, questão 13.</i></p><ol><li>Constante: $K=[X^-]/[SCN^-]$.</li><li>Multiplicando e dividindo por $[Ag^+]$: $K=K_{ps}(AgX)/K_{ps}(AgSCN)$.</li><li>Cloreto: $1{,}8\\times10^{-10}/7{,}1\\times10^{-13}$ $=2{,}5\\times10^{2}$.</li><li>Brometo: $3{,}9\\times10^{-13}/7{,}1\\times10^{-13}$ $=0{,}55$.</li><li>Iodeto: $8{,}3\\times10^{-17}/7{,}1\\times10^{-13}$ $=1{,}2\\times10^{-4}$.</li><li>Com $K\\gg1$ (cloreto) o $\\mathrm{SCN^-}$ desloca o cloreto do sólido: é preciso filtrar ou usar nitrobenzeno.</li><li>Sem isso gasta-se $\\mathrm{SCN^-}$ a mais e o teor de cloreto sai menor (erro negativo).</li></ol><p><b>Resposta:</b> 2,5×10² (Cl⁻); 0,55 (Br⁻); 1,2×10⁻⁴ (I⁻). Só o cloreto exige cuidado; erro negativo.</p>"
   },
   {
    "b": "sim",
@@ -1696,7 +1699,7 @@ const PROVA={
    "t": 10,
    "d": true,
    "s": "A fluoresceína tem p$K_a=6{,}4$ e a eosina cerca de 2,0. (a) Fração aniônica da fluoresceína em pH 4,0; 6,4 e 7,5. (b) Da eosina em pH 3,0. (c) Qual indicador para Cl⁻ em pH 7 e para Br⁻ em pH 3? (d) Papel da dextrina.",
-   "res": "<p><i>Origem: Caderno, questão 14.</i></p><p>$\\alpha=1/(1+10^{\\,pK_a-pH})$.</p><p>O indicador precisa ser ânion para adsorver no sólido carregado positivamente depois do PE.</p><p><b>Resposta:</b> (a) 0,4%; 50%; 92,6%. (b) 90,9%. (c) fluoresceína; eosina. (d) mantém o coloide disperso.</p>"
+   "res": "<p><i>Origem: Caderno, questão 14.</i></p><ol><li>A fração aniônica de um ácido fraco é $\\alpha=1/(1+10^{\\,pK_a-pH})$.</li><li><b>(a)</b> pH 4,0: $1/(1+10^{2{,}4})=0{,}4\\%$. pH 6,4: 50%. pH 7,5: $1/(1+10^{-1{,}1})=92{,}6\\%$.</li><li><b>(b)</b> Eosina em pH 3,0: $1/(1+10^{-1})=90{,}9\\%$.</li><li><b>(c)</b> Depois do PE o sólido fica positivo (excesso de $\\mathrm{Ag^+}$) e adsorve o indicador, que precisa estar como ânion.</li><li>Em pH 7 serve a fluoresceína para $\\mathrm{Cl^-}$; em pH 3 só a eosina ainda está ionizada, e serve para $\\mathrm{Br^-}$.</li><li><b>(d)</b> A dextrina impede a coagulação: o coloide disperso tem mais área para adsorver e a viragem fica nítida.</li></ol><p><b>Resposta:</b> (a) 0,4%; 50%; 92,6%. (b) 90,9%. (c) fluoresceína; eosina. (d) mantém o coloide disperso.</p>"
   },
   {
    "b": "sim",
@@ -1718,7 +1721,7 @@ const PROVA={
    "t": 11,
    "d": true,
    "s": "Para as titulações das questões 16, 17 e 18 do caderno (Fe/Ce com 1,44 V; Sn/Ce com 1,61 V; Fe/MnO₄⁻ em pH 0), determine o salto entre 99,9% e 100,1% do $V_{PE}$ e diga se servem a ferroína (1,06 V, $n=1$) e a difenilamina sulfonato (0,84 V, $n=2$). O que usar quando $E^\\circ_{cel}$ é pequeno?",
-   "res": "<p><i>Origem: Caderno, questão 19.</i></p><p>O salto vai de $E^\\circ_{analito}+3(0{,}0592/n)$ a $E^\\circ_{titulante}-3(0{,}0592/n)$.</p><p>Ferroína: 1,00 a 1,12 V. Difenilamina: 0,81 a 0,87 V.</p><p><b>Resposta:</b> 0,95 a 1,26; 0,24 a 1,43; 0,95 a 1,47 V. Ferroína serve nas três; difenilamina só em Sn/Ce; salto pequeno pede potenciometria.</p>"
+   "res": "<p><i>Origem: Caderno, questão 19.</i></p><ol><li>Em 99,9% manda o par do analito: $E=E^\\circ_{analito}+3(0{,}0592/n)$.</li><li>Em 100,1% manda o par do titulante: $E=E^\\circ_{titulante}-3(0{,}0592/n)$.</li><li><b>Fe/Ce:</b> $0{,}77+0{,}18=0{,}95$ e $1{,}44-0{,}18=1{,}26$ V.</li><li><b>Sn/Ce:</b> $0{,}15+0{,}09=0{,}24$ e $1{,}61-0{,}18=1{,}43$ V.</li><li><b>Fe/permanganato:</b> $0{,}77+0{,}18=0{,}95$ e $1{,}51-0{,}04=1{,}47$ V.</li><li>Faixa do indicador: $E^\\circ_{ind}\\pm0{,}0592/n$. Ferroína: 1,00 a 1,12 V. Difenilamina: 0,81 a 0,87 V.</li><li>A faixa precisa caber no salto: a ferroína cabe nos três; a difenilamina só no Sn/Ce.</li><li>Com $E^\\circ_{cel}$ pequeno o salto é curto e nenhum indicador é nítido: usa-se potenciometria.</li></ol><p><b>Resposta:</b> 0,95 a 1,26; 0,24 a 1,43; 0,95 a 1,47 V. Ferroína serve nas três; difenilamina só em Sn/Ce; salto pequeno pede potenciometria.</p>"
   },
   {
    "b": "sim",
@@ -1768,7 +1771,7 @@ const PROVA={
    "t": 12,
    "d": true,
    "s": "Classifique como iodimetria ou iodometria: (a) ácido ascórbico titulado com I₂; (b) Cu²⁺ com excesso de KI e tiossulfato; (c) padronização do tiossulfato com KIO₃. Quando se adiciona o amido e por quê?",
-   "res": "<p><i>Origem: Caderno, questão 34.</i></p><p>Iodimetria: o I₂ é o titulante. Iodometria: o analito libera I₂, titulado depois.</p><p>Na iodometria o amido entra perto do fim, pois com muito I₂ o complexo se desfaz devagar.</p><p><b>Resposta:</b> (a) iodimetria; (b) e (c) iodometria.</p>"
+   "res": "<p><i>Origem: Caderno, questão 34.</i></p><ol><li><b>Iodimetria:</b> o $\\mathrm{I_2}$ é o próprio titulante (método direto).</li><li><b>Iodometria:</b> o analito oxida o $\\mathrm{I^-}$ em excesso e o $\\mathrm{I_2}$ liberado é titulado com tiossulfato (método indireto).</li><li>(a) O ácido ascórbico é titulado direto com $\\mathrm{I_2}$: iodimetria.</li><li>(b) e (c) O $\\mathrm{Cu^{2+}}$ e o $\\mathrm{KIO_3}$ liberam $\\mathrm{I_2}$: iodometria.</li><li>Na iodimetria o amido entra no início, e o ponto final é o aparecimento do azul.</li><li>Na iodometria entra perto do fim, com a solução amarelo-palha: com muito $\\mathrm{I_2}$ o complexo se desfaz devagar. O ponto final é o sumiço do azul.</li></ol><p><b>Resposta:</b> (a) iodimetria; (b) e (c) iodometria.</p>"
   },
   {
    "b": "sim",
@@ -1790,7 +1793,7 @@ const PROVA={
    "t": 12,
    "d": true,
    "s": "Responda em poucas linhas: (a) por que o Fe³⁺ não pode estar presente antes de precipitar todo o iodeto no Volhard? (b) Por que o Mohr não serve para I⁻ e SCN⁻? (c) Por que o ponto final do KMnO₄ vem depois do PE e como se corrige? (d) Que condição o complexo metal-indicador deve satisfazer? (e) O que aumenta o salto nas curvas redox e argentimétrica?",
-   "res": "<p><i>Origem: Caderno, questão 35.</i></p><p>(a) Oxida I⁻ a I₂. (b) AgI e AgSCN adsorvem íons e o ponto final fica difuso.</p><p>(c) A cor exige excesso; corrige-se com branco. (d) $K'_f$(M-Ind) menor que $K'_f$(M-EDTA), com viragem dentro do salto.</p><p><b>Resposta:</b> (e) redox: maior diferença de E°; argentimetria: menor Kps e maiores concentrações.</p>"
+   "res": "<p><i>Origem: Caderno, questão 35.</i></p><ol><li><b>(a)</b> O $\\mathrm{Fe^{3+}}$ oxida o $\\mathrm{I^-}$ livre a $\\mathrm{I_2}$, consumindo analito.</li><li><b>(b)</b> AgI e AgSCN adsorvem fortemente íons da solução e o ponto final do cromato fica falso e difuso.</li><li><b>(c)</b> A cor rosa só é vista com excesso de $\\mathrm{KMnO_4}$; corrige-se descontando um branco.</li><li><b>(d)</b> O complexo metal-indicador deve ser menos estável que o metal-EDTA, para o EDTA deslocar o indicador, e a viragem deve cair dentro do salto.</li><li><b>(e)</b> Redox: maior diferença entre os $E^\\circ$. Argentimetria: menor $K_{ps}$ e concentrações maiores.</li></ol><p><b>Resposta:</b> (e) redox: maior diferença de E°; argentimetria: menor Kps e maiores concentrações.</p>"
   },
   {
    "b": "sim",
@@ -1828,7 +1831,7 @@ const PROVA={
    "d": true,
    "rot": "Slides, exercício 2",
    "s": "Titulou-se 40,0 mL de solução 0,050 mol/L de brometo de potássio com uma solução 0,080 mol/L de nitrato de prata. Calcule as concentrações dos íons brometo e prata após as adições de titulante: a) 20,0 mL; b) 25,0 mL; c) 30,0 mL. Dado: $K_{ps}=3{,}9\\times10^{-13}$.",
-   "res": "<p>$n_{Br^-}=2{,}00$ mmol; $V_{PE}=25{,}0$ mL.</p><p>a) Sobra 0,40 mmol de $\\mathrm{Br^-}$ em 60,0 mL: $[\\mathrm{Br^-}]=6{,}67\\times10^{-3}$; $[\\mathrm{Ag^+}]=K_{ps}/[\\mathrm{Br^-}]=5{,}85\\times10^{-11}$.</p><p>b) PE: $[\\mathrm{Ag^+}]=[\\mathrm{Br^-}]=\\sqrt{K_{ps}}=6{,}24\\times10^{-7}$.</p><p>c) Excesso de 0,40 mmol de $\\mathrm{Ag^+}$ em 70,0 mL: $[\\mathrm{Ag^+}]=5{,}71\\times10^{-3}$; $[\\mathrm{Br^-}]=6{,}83\\times10^{-11}$.</p><p><b>Resposta:</b> concentrações em mol/L como acima.</p>"
+   "res": "<ol><li>Mols de brometo: $40{,}0\\times0{,}050=2{,}00$ mmol.</li><li>$V_{PE}=2{,}00/0{,}080$ $=25{,}0$ mL. Assim, 20 mL é antes, 25 mL é o PE e 30 mL é depois.</li><li><b>a) 20,0 mL.</b> Prata adicionada: $20{,}0\\times0{,}080=1{,}60$ mmol. Sobra 0,40 mmol de $\\mathrm{Br^-}$ em 60,0 mL.</li><li>$[\\mathrm{Br^-}]=0{,}40/60{,}0$ $=6{,}67\\times10^{-3}$ mol/L.</li><li>$[\\mathrm{Ag^+}]=K_{ps}/[\\mathrm{Br^-}]$ $=5{,}85\\times10^{-11}$ mol/L.</li><li><b>b) 25,0 mL.</b> $[\\mathrm{Ag^+}]=[\\mathrm{Br^-}]=\\sqrt{K_{ps}}$ $=6{,}24\\times10^{-7}$ mol/L.</li><li><b>c) 30,0 mL.</b> Excesso de prata: $30{,}0\\times0{,}080-2{,}00$ $=0{,}40$ mmol em 70,0 mL.</li><li>$[\\mathrm{Ag^+}]=0{,}40/70{,}0$ $=5{,}71\\times10^{-3}$ mol/L.</li><li>$[\\mathrm{Br^-}]=K_{ps}/[\\mathrm{Ag^+}]$ $=6{,}83\\times10^{-11}$ mol/L.</li></ol><p><b>Resposta:</b> a) [Br⁻] = 6,67×10⁻³ e [Ag⁺] = 5,85×10⁻¹¹; b) ambas 6,24×10⁻⁷; c) [Ag⁺] = 5,71×10⁻³ e [Br⁻] = 6,83×10⁻¹¹ mol/L.</p>"
   },
   {
    "b": "sli",
@@ -1851,8 +1854,8 @@ const PROVA={
    "t": 1,
    "d": true,
    "rot": "Slides, exercício 12",
-   "s": "Dissolveu-se 1,998 g de Cl⁻ e ClO₄⁻ em água suficiente para 250,0 mL. O cloreto em uma alíquota de 50,0 mL foi titulado com 13,97 mL de AgNO₃ 0,08551 mol/L. Uma segunda alíquota de 50,0 mL foi tratada com V₂(SO₄)₃ para reduzir o ClO₄⁻ a Cl⁻: $\\mathrm{ClO_4^-+4\\,V_2(SO_4)_3+12\\,H_2O\\rightarrow Cl^-+12\\,SO_4^{2-}+8\\,VO^{2+}+8\\,H_3O^+}$. A amostra reduzida foi titulada com 40,12 mL do mesmo AgNO₃. Calcule a % de Cl⁻ (35,5 g/mol) e de ClO₄⁻ (99,5 g/mol) na amostra.",
-   "res": "<p>Alíquota 1: $0{,}08551\\times13{,}97=1{,}1946$ mmol de $\\mathrm{Cl^-}$.</p><p>Alíquota 2: $0{,}08551\\times40{,}12=3{,}4307$ mmol de $\\mathrm{Cl^-+ClO_4^-}$; logo $\\mathrm{ClO_4^-}=2{,}2361$ mmol (1:1).</p><p>Fator da alíquota 5. $\\mathrm{Cl^-}$: $5\\times1{,}1946\\times35{,}5=212{,}0$ mg. $\\mathrm{ClO_4^-}$: $5\\times2{,}2361\\times99{,}5=1112$ mg.</p><p><b>Resposta:</b> 10,61% de Cl⁻ e 55,68% de ClO₄⁻.</p>"
+   "s": "Dissolveu-se 1,998 g de Cl⁻ e ClO₄⁻ em água suficiente para 250,0 mL. O cloreto em uma alíquota de 50,0 mL foi titulado com 13,97 mL de AgNO₃ 0,08551 mol/L. Uma segunda alíquota de 50,0 mL foi tratada com V₂(SO₄)₃ para reduzir o ClO₄⁻ a Cl⁻: $\\mathrm{ClO_4^-+4\\,V_2(SO_4)_3+12\\,H_2O}$ $\\mathrm{\\rightarrow Cl^-+12\\,SO_4^{2-}+8\\,VO^{2+}+8\\,H_3O^+}$. A amostra reduzida foi titulada com 40,12 mL do mesmo AgNO₃. Calcule a % de Cl⁻ (35,5 g/mol) e de ClO₄⁻ (99,5 g/mol) na amostra.",
+   "res": "<ol><li>A alíquota 1 tem só o $\\mathrm{Cl^-}$ titulável; o $\\mathrm{ClO_4^-}$ não precipita com prata.</li><li>Alíquota 1: $n_{\\mathrm{Cl^-}}=13{,}97\\times0{,}08551$ $=1{,}1946$ mmol.</li><li>Alíquota 2, já reduzida: $40{,}12\\times0{,}08551$ $=3{,}4307$ mmol de cloreto total.</li><li>Cada $\\mathrm{ClO_4^-}$ vira um $\\mathrm{Cl^-}$, então $n_{\\mathrm{ClO_4^-}}=3{,}4307-1{,}1946$ $=2{,}2361$ mmol.</li><li>Fator da alíquota: $250{,}0/50{,}0=5$. No balão há 5,973 mmol de $\\mathrm{Cl^-}$ e 11,18 mmol de $\\mathrm{ClO_4^-}$.</li><li>Massas: $5{,}973\\times35{,}5=212{,}0$ mg e $11{,}18\\times99{,}5=1112$ mg.</li><li>Porcentagens sobre 1998 mg: $212{,}0/1998=10{,}61\\%$ e $1112/1998=55{,}68\\%$.</li></ol><p><b>Resposta:</b> 10,61% de Cl⁻ e 55,68% de ClO₄⁻.</p>"
   },
   {
    "b": "sli",
@@ -1906,7 +1909,7 @@ const PROVA={
    "d": true,
    "rot": "Slides redox, exemplo 2",
    "s": "Titulação de 25,00 mL de Sn²⁺ 0,100 mol/L com Ce⁴⁺ 0,100 mol/L ($E^\\circ$: Ce 1,61 V; Sn⁴⁺/Sn²⁺ 0,15 V). Escreva a reação, calcule $V_{PE}$ e o potencial após 10,0; 25,0; 50,0; 60,0 e 100,0 mL. Deduza a expressão do potencial no PE.",
-   "res": "<p>$\\mathrm{Sn^{2+}+2\\,Ce^{4+}\\rightarrow Sn^{4+}+2\\,Ce^{3+}}$; $V_{PE}=50{,}00$ mL.</p><p>10,0 mL: $0{,}15-0{,}0296\\log(2{,}0/0{,}5)=0{,}13$ V. 25,0 mL: $E=0{,}15$ V.</p><p>PE: somando $2E=2(0{,}15)-\\dots$ e $E=1{,}61-\\dots$, os logaritmos se anulam: $3E=2(0{,}15)+1{,}61$, $E=0{,}64$ V.</p><p>60,0 mL: $1{,}61-0{,}0592\\log(5{,}0/1{,}0)=1{,}57$ V. 100,0 mL: $E=1{,}61$ V.</p><p><b>Resposta:</b> 0,13; 0,15; 0,64; 1,57; 1,61 V.</p>"
+   "res": "<ol><li>O estanho perde 2 elétrons e o cério ganha 1: $\\mathrm{Sn^{2+}+2\\,Ce^{4+}}$ $\\mathrm{\\rightarrow Sn^{4+}+2\\,Ce^{3+}}$.</li><li>$n_{Sn}=2{,}50$ mmol; são precisos 5,00 mmol de $\\mathrm{Ce^{4+}}$, então $V_{PE}=50{,}00$ mL.</li><li>Antes do PE usa-se o par do Sn, com $n=2$: $E=0{,}15-0{,}0296\\log\\dfrac{n_{Sn^{2+}}}{n_{Sn^{4+}}}$.</li><li><b>10,0 mL:</b> 1,0 mmol de Ce oxida 0,50 mmol de Sn. Sobram 2,00 mmol. $E=0{,}15-0{,}0296\\log4$ $=0{,}13$ V.</li><li><b>25,0 mL:</b> metade do PE, razão 1, $E=0{,}15$ V.</li><li><b>PE (50,0 mL).</b> Escreva Nernst para os dois pares, multiplicando o do Sn por 2:</li><li>$2E=2(0{,}15)-0{,}0592\\log\\dfrac{[Sn^{2+}]}{[Sn^{4+}]}$</li><li>$E=1{,}61-0{,}0592\\log\\dfrac{[Ce^{3+}]}{[Ce^{4+}]}$</li><li>No PE, $[Ce^{3+}]=2[Sn^{4+}]$ e $[Ce^{4+}]=2[Sn^{2+}]$. Ao somar, os logaritmos se anulam.</li><li>$3E=2(0{,}15)+1{,}61$, logo $E=0{,}64$ V.</li><li>Depois do PE usa-se o par do cério. <b>60,0 mL:</b> 5,0 mmol de $\\mathrm{Ce^{3+}}$ e 1,0 mmol de excesso: $E=1{,}61-0{,}0592\\log5$ $=1{,}57$ V.</li><li><b>100,0 mL:</b> 5,0 mmol de cada, $E=1{,}61$ V.</li></ol><p><b>Resposta:</b> 0,13; 0,15; 0,64; 1,57; 1,61 V.</p>"
   },
   {
    "b": "sli",
@@ -1930,7 +1933,7 @@ const PROVA={
    "d": true,
    "rot": "Slides redox, exemplo 3",
    "s": "Titulação de 50,00 mL de Fe²⁺ 0,100 mol/L com KMnO₄ 0,0200 mol/L ($E^\\circ$: Mn 1,51 V; Fe 0,77 V). Calcule $V_{PE}$ e o potencial após 10,0; 25,0; 50,0; 60,0 e 100,0 mL, com $[\\mathrm{H^+}]=1{,}0$ mol/L. Mostre como o pH altera o potencial no PE.",
-   "res": "<p>1 $\\mathrm{MnO_4^-}$ : 5 $\\mathrm{Fe^{2+}}$; $V_{PE}=50{,}00$ mL.</p><p>10,0 mL: $0{,}77-0{,}0592\\log(4{,}0/1{,}0)=0{,}73$ V. 25,0 mL: 0,77 V.</p><p>PE: $6E=0{,}77+5(1{,}51)-0{,}0592\\cdot8\\,\\mathrm{pH}$, logo $E=1{,}39-0{,}079\\,\\mathrm{pH}$; em pH 0, 1,39 V.</p><p>60,0 mL: $1{,}51-\\frac{0{,}0592}{5}\\log(1{,}0/0{,}2)=1{,}50$ V. 100,0 mL: 1,51 V.</p><p><b>Resposta:</b> 0,73; 0,77; 1,39; 1,50; 1,51 V; o potencial no PE cai 0,079 V por unidade de pH.</p>"
+   "res": "<ol><li>Reação: $\\mathrm{MnO_4^-+5\\,Fe^{2+}+8\\,H^+}$ $\\mathrm{\\rightarrow Mn^{2+}+5\\,Fe^{3+}+4\\,H_2O}$.</li><li>$n_{Fe}=5{,}00$ mmol; precisa de 1,00 mmol de $\\mathrm{MnO_4^-}$, então $V_{PE}=50{,}00$ mL.</li><li><b>10,0 mL:</b> 0,20 mmol de permanganato oxida 1,00 mmol de ferro. $E=0{,}77-0{,}0592\\log(4/1)$ $=0{,}73$ V.</li><li><b>25,0 mL:</b> metade do PE, $E=0{,}77$ V.</li><li><b>PE.</b> Multiplica-se o Nernst do Mn por 5 e soma-se ao do Fe. As concentrações se cancelam, menos a de $\\mathrm{H^+}$:</li><li>$6E=0{,}77+5(1{,}51)$ $-\\,8(0{,}0592)\\,\\mathrm{pH}$.</li><li>Logo $E=1{,}39-0{,}079\\,\\mathrm{pH}$. Em $[\\mathrm{H^+}]=1$ mol/L (pH 0), $E=1{,}39$ V.</li><li><b>60,0 mL:</b> há 1,00 mmol de $\\mathrm{Mn^{2+}}$ e 0,20 mmol de $\\mathrm{MnO_4^-}$ em excesso.</li><li>$E=1{,}51-\\dfrac{0{,}0592}{5}\\log\\dfrac{1{,}00}{0{,}20}$ $=1{,}50$ V.</li><li><b>100,0 mL:</b> razão 1, $E=1{,}51$ V.</li></ol><p><b>Resposta:</b> 0,73; 0,77; 1,39; 1,50; 1,51 V; o potencial no PE cai 0,079 V por unidade de pH.</p>"
   },
   {
    "b": "sli",
@@ -1939,7 +1942,7 @@ const PROVA={
    "d": true,
    "rot": "Slides EDTA, curva",
    "s": "Construa a curva da titulação de 50,00 mL de Ca²⁺ 0,01000 mol/L com EDTA 0,01000 mol/L em pH 10 ($K_f=5{,}0\\times10^{10}$; $\\alpha_4=0{,}35$): calcule $K'_f$, $V_{PE}$ e pCa após 0; 20,00; 50,00 e 60,00 mL.",
-   "res": "<p>$K'_f=0{,}35\\times5{,}0\\times10^{10}=1{,}8\\times10^{10}$; $V_{PE}=50{,}00$ mL.</p><p>0 mL: pCa $=2{,}000$. 20,00 mL: 0,300 mmol em 70,00 mL, pCa $=2{,}368$.</p><p>PE: $x=\\sqrt{5{,}0\\times10^{-3}/1{,}8\\times10^{10}}=5{,}3\\times10^{-7}$, pCa $=6{,}28$.</p><p>60,00 mL: $[\\mathrm{Ca^{2+}}]=\\dfrac{4{,}545\\times10^{-3}}{1{,}8\\times10^{10}\\times9{,}09\\times10^{-4}}=2{,}8\\times10^{-10}$, pCa $=9{,}56$.</p><p><b>Resposta:</b> pCa = 2,000; 2,368; 6,28; 9,56.</p>"
+   "res": "<ol><li>Constante condicional: $K'_f=\\alpha_4K_f$ $=0{,}35\\times5{,}0\\times10^{10}$ $=1{,}8\\times10^{10}$.</li><li>Reação 1:1, então $V_{PE}=50{,}00$ mL.</li><li><b>0 mL:</b> só há cálcio livre: pCa $=-\\log0{,}01000$ $=2{,}000$.</li><li><b>20,00 mL:</b> sobram $0{,}5000-0{,}2000$ $=0{,}3000$ mmol em 70,00 mL. $[Ca^{2+}]=4{,}29\\times10^{-3}$, pCa $=2{,}368$.</li><li><b>PE:</b> $[CaY^{2-}]=0{,}5000/100{,}00$ $=5{,}0\\times10^{-3}$ mol/L.</li><li>O Ca livre vem só da dissociação do complexo: $K'_f=[CaY]/x^2$.</li><li>$x=\\sqrt{5{,}0\\times10^{-3}/1{,}8\\times10^{10}}$ $=5{,}3\\times10^{-7}$, pCa $=6{,}28$.</li><li><b>60,00 mL:</b> $[CaY]=0{,}5000/110$ $=4{,}545\\times10^{-3}$ e o EDTA em excesso é $0{,}1000/110$ $=9{,}09\\times10^{-4}$ mol/L.</li><li>$[Ca^{2+}]=\\dfrac{[CaY]}{K'_f\\,[EDTA]}$ $=2{,}8\\times10^{-10}$, pCa $=9{,}56$.</li></ol><p><b>Resposta:</b> pCa = 2,000; 2,368; 6,28; 9,56.</p>"
   }
  ]
 };
@@ -2025,7 +2028,7 @@ const cards={};
 function card(q){
   if(cards[q.id])return cards[q.id];
   if(q.d){const d=document.createElement("article");d.className="q tex";
-    d.innerHTML=`<div class="st"><b class="n">${q.rot?q.rot+".":""}</b>${q.s}</div><textarea class="resp" rows="5" data-txt="${q.id}" aria-label="Sua resposta" placeholder="Escreva sua resolução aqui, ou faça no papel"></textarea><button class="reveal" data-sol="${q.id}">Ver resolução</button><div class="sol" hidden><div class="val">${q.res}</div><p class="plbl">COMPARE COM A SUA E MARQUE</p><div class="ops"><button class="op" data-q="${q.id}" data-l="A"><span>Acertei</span></button><button class="op" data-q="${q.id}" data-l="B"><span>Errei ou acertei só em parte</span></button></div></div>`;
+    d.innerHTML=`<div class="st"><b class="n">${q.rot?q.rot+".":""}</b>${q.s}</div><textarea class="resp" rows="5" data-txt="${q.id}" aria-label="Sua resposta" placeholder="Escreva sua resolução aqui, ou faça no papel"></textarea><button class="reveal" data-sol="${q.id}">Ver resolução</button><div class="sol" hidden><div class="val">${q.res}</div><p class="plbl">COMPARE COM A SUA E MARQUE</p><p class="aviso">Esta marcação é só sua. Não minta para si mesmo: só com sinceridade a avaliação mostra o seu desempenho de verdade.</p><div class="ops"><button class="op" data-q="${q.id}" data-l="A"><span>Acertei</span></button><button class="op" data-q="${q.id}" data-l="B"><span>Errei ou acertei só em parte</span></button></div></div>`;
     return cards[q.id]=d}
   const opts=PROVA.naoSei&&q.ns!==false?q.o.concat(["Não sei"]):q.o;
   const long=q.o.some(x=>x.length>40);
