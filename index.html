@@ -2091,6 +2091,8 @@ function render(){
   $("bancos").hidden=BANKS.length<2;
   $("bancos").innerHTML=BANKS.map(x=>`<button data-k="${x.id}" aria-pressed="${x.id===b.id}"${x.dica?` data-dica="${x.dica.replace(/"/g,"&quot;")}"`:""}>${x.nome}</button>`).join("");
   $("bdica").textContent=b.dica||"";
+  const nomeAba={sli:"Exercícios dos slides",res:"Resoluções de Volumetria"}[b.id]||PROVA.titulo;
+  $("titulo").textContent=nomeAba;document.title=nomeAba+" ("+PROVA.disciplina+")";
   $("grupos").innerHTML=b.grupos.concat(b.grupos.length>1?[["*","Todas"]]:[]).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===group()}">${n}</button>`).join("");
   label();
   fill($("panel"),`<p class="hint touch">${$("tipos").dataset.dica}</p>`+
@@ -2204,8 +2206,8 @@ addEventListener("focusin",e=>{const el=withTip(e);if(el&&el.matches(":focus-vis
 ["pointerdown","keydown","scroll","focusout"].forEach(n=>addEventListener(n,hideTip,{passive:true}));
 document.documentElement.addEventListener("pointerleave",hideTip);
 
-document.title=PROVA.titulo+" ("+PROVA.disciplina+")";
-$("disc").textContent=PROVA.disciplina;$("titulo").textContent=PROVA.titulo;$("sub").textContent=PROVA.subtitulo;
+
+$("disc").textContent=PROVA.disciplina;$("sub").textContent=PROVA.subtitulo;
 render();
 addEventListener("load",()=>{typeset();if(RS.length)setTimeout(warm,800)});
 }
